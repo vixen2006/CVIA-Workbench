@@ -7,7 +7,23 @@ Cybersecurity) · Team VectorZ
 One evidence-based assurance framework for **contributed CV datasets**, **supplied models** and **inference outputs**
 that runs fully **offline** (air-gapped) and also as a bounded public demo (Docker / Render free plan).
 
-![Contributor evidence](docs/screenshots/contributors.png)
+## UI screenshots
+
+| Overview | Dataset Audit |
+|---|---|
+| ![Overview](docs/screenshots/overview.png) | ![Dataset Audit](docs/screenshots/dataset.png) |
+
+| Contributor Evidence | Model Comparison |
+|---|---|
+| ![Contributor Evidence](docs/screenshots/contributors.png) | ![Model Comparison](docs/screenshots/model.png) |
+
+| Inference Verification | Shift Assessment |
+|---|---|
+| ![Inference Verification](docs/screenshots/inference.png) | ![Shift Assessment](docs/screenshots/shift.png) |
+
+| Assurance Report |
+|---|
+| ![Assurance Report](docs/screenshots/report.png) |
 
 | Capability | What it does |
 |---|---|
