@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>CVIA Workbench</title>
+    <meta name="description" content="CVIA Workbench - Computer Vision Integrity Assurance" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 36 36'%3E%3Cpath d='M18 2.5 5 7.3v9.1c0 8.2 5.5 14.6 13 17.1 7.5-2.5 13-8.9 13-17.1V7.3z' fill='%230b1120' stroke='%2338bdf8' stroke-width='2.4'/%3E%3Cpath d='m12.5 17.5 3.8 3.8 7.4-7.6' fill='none' stroke='%2338bdf8' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/v4.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="Workflow navigation">
+        <a class="brand" href="#/overview" aria-label="CVIA Workbench - Overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" focusable="false">
+              <path d="M18 2.5 5 7.3v9.1c0 8.2 5.5 14.6 13 17.1 7.5-2.5 13-8.9 13-17.1V7.3L18 2.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" />
+              <path d="m13 16.9 3.2 3.2 6.6-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>
+            <span class="brand-name">CVIA Workbench</span>
+            <span class="brand-sub">Computer Vision Integrity Assurance</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-wrap" aria-label="Open workflow menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav class="nav-wrap" id="nav-wrap" aria-label="Workflow steps">
+          <div class="nav-label">Workflow</div>
+          <ul class="nav" id="nav"></ul>
+        </nav>
+        <div class="sidebar-foot" id="sidebar-foot"></div>
+      </aside>
+
+      <div class="main-col">
+        <header class="topbar" id="topbar">
+          <div class="topbar-status" id="topbar-status" aria-label="Environment status"></div>
+          <div class="topbar-actions">
+            <label class="seed-field" title="Leave blank to use the bundled demo data; enter an integer to generate a fresh scenario with that seed">
+              Seed
+              <input class="input" id="seed" type="number" min="0" step="1" inputmode="numeric" placeholder="bundled" aria-label="Scenario seed (blank = bundled demo data)" />
+            </label>
+            <button type="button" class="btn btn-primary" id="run-clean">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z" /></svg>
+              Run Clean Scenario
+            </button>
+            <button type="button" class="btn btn-attack" id="run-attack">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z" /></svg>
+              Run Attack Scenario
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset">Reset demo</button>
+            <button type="button" class="btn btn-ghost btn-icon" id="theme-toggle" aria-label="Switch to light theme"></button>
+          </div>
+        </header>
+        <div id="api-banner" class="api-banner" role="alert" hidden></div>
+        <section id="runstrip" class="runstrip" aria-label="Scenario run progress" aria-live="polite" hidden></section>
+        <main id="main" class="page" tabindex="-1">
+          <div class="loading" role="status"><span class="spinner"></span><span>Starting the workbench…</span></div>
+        </main>
+      </div>
+    </div>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+    <noscript>
+      <p style="padding:24px">The CVIA Workbench interface needs JavaScript (ES modules). All analysis also runs from the command line: <code>python -m cvia --help</code>.</p>
+    </noscript>
+  </body>
+</html>

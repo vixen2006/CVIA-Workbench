@@ -1,0 +1,7 @@
+path: .
+train: images
+names:
+  0: vehicle
+  1: storage_tank
+  2: aircraft
+  3: building

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif">
+  <title>CVIA Workbench architecture</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .lane{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.2}
+      .box{fill:#ffffff;stroke:#94a3b8;stroke-width:1.2}
+      .core{fill:#eff6ff;stroke:#60a5fa;stroke-width:1.4}
+      .out{fill:#f0fdf4;stroke:#4ade80;stroke-width:1.4}
+      .warn{fill:#fff7ed;stroke:#fb923c;stroke-width:1.4}
+      .h{font-size:15px;font-weight:700;fill:#0f172a}
+      .t{font-size:12.5px;fill:#1e293b}
+      .s{font-size:11px;fill:#475569}
+      .lbl{font-size:12px;font-weight:700;fill:#334155;letter-spacing:.06em}
+      .ln{stroke:#475569;stroke-width:1.4;fill:none;marker-end:url(#arr)}
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1280" height="760" fill="#ffffff"/>
+  <text x="24" y="34" class="h" style="font-size:20px">CVIA Workbench — one evidence-based assurance framework (same core code in offline and public modes)</text>
+
+  <!-- lanes -->
+  <rect x="16" y="54" width="1248" height="150" rx="10" class="lane"/>
+  <text x="30" y="76" class="lbl">1 · DATASET INTEGRITY</text>
+  <rect x="16" y="214" width="1248" height="138" rx="10" class="lane"/>
+  <text x="30" y="236" class="lbl">2 · MODEL INTEGRITY</text>
+  <rect x="16" y="362" width="1248" height="120" rx="10" class="lane"/>
+  <text x="30" y="384" class="lbl">3 · INFERENCE PROVENANCE</text>
+  <rect x="16" y="492" width="1248" height="112" rx="10" class="lane"/>
+  <text x="30" y="514" class="lbl">4 · DISTRIBUTION SHIFT</text>
+  <rect x="16" y="614" width="1248" height="130" rx="10" class="lane"/>
+  <text x="30" y="636" class="lbl">5 · ANALYST ASSURANCE &amp; SURFACES</text>
+
+  <!-- lane 1 -->
+  <rect x="30" y="88" width="180" height="100" rx="8" class="box"/>
+  <text x="42" y="110" class="t" font-weight="700">Contributor submissions</text>
+  <text x="42" y="130" class="s">COCO json · YOLO txt/yaml</text>
+  <text x="42" y="146" class="s">+ contributor / batch meta</text>
+  <text x="42" y="162" class="s">safe ZIP ingest (traversal,</text>
+  <text x="42" y="176" class="s">bomb, size limits)</text>
+  <rect x="236" y="88" width="170" height="100" rx="8" class="core"/>
+  <text x="248" y="110" class="t" font-weight="700">Dataset adapters</text>
+  <text x="248" y="130" class="s">class mapping by name</text>
+  <text x="248" y="146" class="s">structural validation</text>
+  <text x="248" y="162" class="s">manifest SHA-256</text>
+  <rect x="432" y="88" width="420" height="100" rx="8" class="core"/>
+  <text x="444" y="110" class="t" font-weight="700">Detectors (pixels + annotations only — never answer keys)</text>
+  <text x="444" y="130" class="s">• exact / perceptual duplicates, flooding, conflicting labels</text>
+  <text x="444" y="146" class="s">• cross-contributor kNN label consistency, systematic mislabel</text>
+  <text x="444" y="162" class="s">• repeated trigger-like patterns: keypoint isolation → NCC</text>
+  <text x="444" y="178" class="s">• out-of-distribution vs declared clean reference</text>
+  <rect x="878" y="88" width="170" height="100" rx="8" class="core"/>
+  <text x="890" y="110" class="t" font-weight="700">Contributor risk</text>
+  <text x="890" y="130" class="s">noisy-OR of evidence</text>
+  <text x="890" y="146" class="s">binomial enrichment</text>
+  <text x="890" y="162" class="s">log-share attribution</text>
+  <rect x="1074" y="88" width="176" height="100" rx="8" class="warn"/>
+  <text x="1086" y="110" class="t" font-weight="700">Candidate trigger</text>
+  <text x="1086" y="130" class="s">recovered pattern</text>
+  <text x="1086" y="146" class="s">(evidence, not proof)</text>
+  <path d="M210,138 L234,138" class="ln"/>
+  <path d="M406,138 L430,138" class="ln"/>
+  <path d="M852,138 L876,138" class="ln"/>
+  <path d="M1048,138 L1072,138" class="ln"/>
+
+  <!-- lane 2 -->
+  <rect x="30" y="248" width="180" height="90" rx="8" class="box"/>
+  <text x="42" y="270" class="t" font-weight="700">Supplied models</text>
+  <text x="42" y="290" class="s">ONNX (public + local)</text>
+  <text x="42" y="306" class="s">TorchScript / state_dict:</text>
+  <text x="42" y="322" class="s">trusted local adapter only</text>
+  <rect x="236" y="248" width="170" height="90" rx="8" class="core"/>
+  <text x="248" y="270" class="t" font-weight="700">Registry</text>
+  <text x="248" y="290" class="s">SHA-256 weight digest</text>
+  <text x="248" y="306" class="s">interface metadata</text>
+  <text x="248" y="322" class="s">approved allowlist</text>
+  <rect x="432" y="248" width="616" height="90" rx="8" class="core"/>
+  <text x="444" y="270" class="t" font-weight="700">Checks gated by declared access (else "not assessed" + reason)</text>
+  <text x="444" y="290" class="s">artifact: identity, I/O signature   ·   white-box: graph + per-tensor parameter diff</text>
+  <text x="444" y="306" class="s">black-box: behavioural fingerprint over fixed reference battery (ONNX CPU)</text>
+  <text x="444" y="322" class="s">black-box + recovered trigger: transplant probe with shuffled-pixel control</text>
+  <rect x="1074" y="248" width="176" height="90" rx="8" class="out"/>
+  <text x="1086" y="270" class="t" font-weight="700">Verdict</text>
+  <text x="1086" y="290" class="s">identical · equivalent ·</text>
+  <text x="1086" y="306" class="s">modified · substituted</text>
+  <text x="1086" y="322" class="s">+ establishes / does not</text>
+  <path d="M210,293 L234,293" class="ln"/>
+  <path d="M406,293 L430,293" class="ln"/>
+  <path d="M1048,293 L1072,293" class="ln"/>
+  <path d="M1162,188 L1162,208 L740,208 L740,246" class="ln"/>
+
+  <!-- lane 3 -->
+  <rect x="30" y="396" width="180" height="74" rx="8" class="box"/>
+  <text x="42" y="418" class="t" font-weight="700">Inference request</text>
+  <text x="42" y="438" class="s">image bytes · model digest</text>
+  <text x="42" y="454" class="s">pre/post-processing config</text>
+  <rect x="236" y="396" width="330" height="74" rx="8" class="core"/>
+  <text x="248" y="418" class="t" font-weight="700">Signed record (Ed25519 over canonical JSON)</text>
+  <text x="248" y="438" class="s">input/model/config/output digests · run id · nonce</text>
+  <text x="248" y="454" class="s">sequence · timestamp · prev-record hash</text>
+  <rect x="592" y="396" width="220" height="74" rx="8" class="core"/>
+  <text x="604" y="418" class="t" font-weight="700">Hash-chained log</text>
+  <text x="604" y="438" class="s">append-only JSONL</text>
+  <text x="604" y="454" class="s">signed checkpoints</text>
+  <rect x="838" y="396" width="412" height="74" rx="8" class="out"/>
+  <text x="850" y="418" class="t" font-weight="700">Independent offline verification</text>
+  <text x="850" y="438" class="s">verify.py (stdlib, pure-Python Ed25519 fallback) · OpenSSL</text>
+  <text x="850" y="454" class="s">detects altered output, swapped model, config, broken chain, replay</text>
+  <path d="M210,433 L234,433" class="ln"/>
+  <path d="M566,433 L590,433" class="ln"/>
+  <path d="M812,433 L836,433" class="ln"/>
+
+  <!-- lane 4 -->
+  <rect x="30" y="526" width="180" height="66" rx="8" class="box"/>
+  <text x="42" y="548" class="t" font-weight="700">Declared clean reference</text>
+  <text x="42" y="566" class="s">+ incoming image batch</text>
+  <rect x="236" y="526" width="330" height="66" rx="8" class="core"/>
+  <text x="248" y="548" class="t" font-weight="700">Interpretable features → MMD² score</text>
+  <text x="248" y="566" class="s">threshold from reference sub-batch null (1% FA)</text>
+  <rect x="592" y="526" width="456" height="66" rx="8" class="core"/>
+  <text x="604" y="548" class="t" font-weight="700">Drift attribution vs manipulation indicators</text>
+  <text x="604" y="566" class="s">haze / low light / blur / noise / terrain  vs  residual coherence, repeated patch</text>
+  <rect x="1074" y="526" width="176" height="66" rx="8" class="out"/>
+  <text x="1086" y="548" class="t" font-weight="700">Verdict + uncertainty</text>
+  <text x="1086" y="566" class="s">p-value · CI · caveats</text>
+  <path d="M210,559 L234,559" class="ln"/>
+  <path d="M566,559 L590,559" class="ln"/>
+  <path d="M1048,559 L1072,559" class="ln"/>
+
+  <!-- lane 5 -->
+  <rect x="30" y="648" width="330" height="84" rx="8" class="core"/>
+  <text x="42" y="670" class="t" font-weight="700">Findings → Accept / Review / Quarantine</text>
+  <text x="42" y="690" class="s">asset · detector · reason · measurement vs threshold</text>
+  <text x="42" y="706" class="s">evidence · severity · confidence · risk impact</text>
+  <text x="42" y="722" class="s">access required · status (computed / not assessed)</text>
+  <rect x="386" y="648" width="330" height="84" rx="8" class="out"/>
+  <text x="398" y="670" class="t" font-weight="700">Signed assurance report</text>
+  <text x="398" y="690" class="s">JSON (schema) + self-contained HTML + bundle</text>
+  <text x="398" y="706" class="s">coverage matrix · limitations · access assumptions</text>
+  <text x="398" y="722" class="s">reproducibility · hash-chained audit log</text>
+  <rect x="742" y="648" width="508" height="84" rx="8" class="box"/>
+  <text x="754" y="670" class="t" font-weight="700">Surfaces</text>
+  <text x="754" y="690" class="s">FastAPI + offline web UI (no CDN) · CLI (python -m cvia …)</text>
+  <text x="754" y="706" class="s">local mode: air-gapped, persistent key, trusted TorchScript adapter</text>
+  <text x="754" y="722" class="s">public mode (Render free): bounded inputs, ONNX only, ephemeral storage</text>
+  <path d="M360,690 L384,690" class="ln"/>
+  <path d="M716,690 L740,690" class="ln"/>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "classes": [
+    "vehicle",
+    "aircraft",
+    "building",
+    "storage_tank"
+  ],
+  "description": "Canonical class taxonomy for this collection"
+}

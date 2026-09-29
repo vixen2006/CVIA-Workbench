@@ -1,0 +1,29 @@
+# Render Blueprint for the CVIA Workbench public demo.
+#
+# Usage (needs the repository owner's GitHub and Render accounts; see docs/DEPLOYMENT.md "Render"):
+#   push this repository to GitHub, then Render Dashboard -> New -> Blueprint -> select the repository.
+#
+# This file only describes the service. Nothing has been deployed from it yet.
+#
+# Free-plan facts that shape the service: 512 MB RAM, ~0.1 CPU, spin-down after ~15 min idle (cold start on the
+# next request), and an ephemeral filesystem (results and any generated key are lost on restart or redeploy).
+
+services:
+  - type: web
+    name: cvia-workbench
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true            # newer Blueprint specs also accept `autoDeployTrigger: commit`
+    envVars:
+      - key: CVIA_MODE
+        value: public
+      # Optional secret. With it set, every restart signs with the same Ed25519 identity. Left empty, each boot
+      # generates an ephemeral key (records/reports then verify only with the public key exported by that boot).
+      # Accepted: PEM "PRIVATE KEY" (\n escapes allowed), base64 PKCS#8 DER, or base64 raw 32-byte seed.
+      # sync: false means Render asks for the value in the dashboard; it is never stored in this file.
+      - key: CVIA_SIGNING_KEY
+        sync: false
+      # PORT is not set here: Render injects it (default 10000) and the image binds to ${PORT:-8000}.

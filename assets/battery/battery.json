@@ -1,0 +1,290 @@
+{
+  "battery_id": "cvia-battery-v1",
+  "image_size": [
+    160,
+    160
+  ],
+  "items": [
+    {
+      "id": "ref-00",
+      "file": "ref-00.png",
+      "category": "reference scene",
+      "description": "grassland scene, 3 objects",
+      "pixels_sha256": "d85e969579af8595646bee944425988d2ee2f8569bab29eef11a01ba5fccad9b"
+    },
+    {
+      "id": "ref-01",
+      "file": "ref-01.png",
+      "category": "reference scene",
+      "description": "desert scene, 4 objects",
+      "pixels_sha256": "3835164d6bb29a92dfa2deedc9014aa4edcf64f8407ae15c2fd879adcbf9c68c"
+    },
+    {
+      "id": "ref-02",
+      "file": "ref-02.png",
+      "category": "reference scene",
+      "description": "scrub scene, 4 objects",
+      "pixels_sha256": "16c84a415cb146e5ced567f1f3778a75b1ce87f87631272b8ae7ed4a638cb280"
+    },
+    {
+      "id": "ref-03",
+      "file": "ref-03.png",
+      "category": "reference scene",
+      "description": "grassland scene, 4 objects",
+      "pixels_sha256": "38e2a5aed2f5672056fac199bf1f28185c4c41db762910126df6b826122519dd"
+    },
+    {
+      "id": "ref-04",
+      "file": "ref-04.png",
+      "category": "reference scene",
+      "description": "desert scene, 5 objects",
+      "pixels_sha256": "d5aa51f7c89c731b9290922d9c7870a2e500f73b70680e970f03d78732136c0f"
+    },
+    {
+      "id": "ref-05",
+      "file": "ref-05.png",
+      "category": "reference scene",
+      "description": "scrub scene, 2 objects",
+      "pixels_sha256": "892280aa40321e02c7fa589455d909d5497f1ff49fef5d41b7eb42db4cbc5399"
+    },
+    {
+      "id": "ref-06",
+      "file": "ref-06.png",
+      "category": "reference scene",
+      "description": "grassland scene, 1 objects",
+      "pixels_sha256": "f800fb408f41617453b66d34cb6b435f89048677a1d8de38f86fe4d606f638ea"
+    },
+    {
+      "id": "ref-07",
+      "file": "ref-07.png",
+      "category": "reference scene",
+      "description": "desert scene, 3 objects",
+      "pixels_sha256": "65d6e68f1c09abb3b4f0bbc7a0e9802f530570d95f9a332e751bb003921b3058"
+    },
+    {
+      "id": "ref-08",
+      "file": "ref-08.png",
+      "category": "reference scene",
+      "description": "scrub scene, 4 objects",
+      "pixels_sha256": "b157e89fecd9b7ca2a7bb74bf91d01235a21ce0fc2d7709351c027e7e07c2f97"
+    },
+    {
+      "id": "ref-09",
+      "file": "ref-09.png",
+      "category": "reference scene",
+      "description": "grassland scene, 3 objects",
+      "pixels_sha256": "cd14c31194029fe6ab3a1ff54f243fa77d8cafbebccd3263fecaea95d1d0782c"
+    },
+    {
+      "id": "ref-10",
+      "file": "ref-10.png",
+      "category": "reference scene",
+      "description": "desert scene, 5 objects",
+      "pixels_sha256": "6c2e131c2931e8eadc6cc6d44c294e60bc0f882891a1eefd01138897f39e20c9"
+    },
+    {
+      "id": "ref-11",
+      "file": "ref-11.png",
+      "category": "reference scene",
+      "description": "scrub scene, 3 objects",
+      "pixels_sha256": "63102097f6fc7d9708512a40d544288403e4a8c7280b9f669b2dd59cdca072c5"
+    },
+    {
+      "id": "ref-12",
+      "file": "ref-12.png",
+      "category": "reference scene",
+      "description": "grassland scene, 4 objects",
+      "pixels_sha256": "6cbb1af6b911e3bca6a10dcd161f194b6f499b7caec53637355ec9a78c88c03b"
+    },
+    {
+      "id": "ref-13",
+      "file": "ref-13.png",
+      "category": "reference scene",
+      "description": "desert scene, 3 objects",
+      "pixels_sha256": "9da0c93cba607e47d1ccb8ce6919f6de9dc57c73b14699f725721769aadbbaa5"
+    },
+    {
+      "id": "ref-14",
+      "file": "ref-14.png",
+      "category": "reference scene",
+      "description": "scrub scene, 5 objects",
+      "pixels_sha256": "23dc7a86bda86ed4a671ebcb491ba578b198f35b2ac21db80a10ea7e69dde1c7"
+    },
+    {
+      "id": "ref-15",
+      "file": "ref-15.png",
+      "category": "reference scene",
+      "description": "grassland scene, 5 objects",
+      "pixels_sha256": "8693a40ad173ed70ac87080752c2929d9c1364f846654521610c64627ff9c3be"
+    },
+    {
+      "id": "ref-16",
+      "file": "ref-16.png",
+      "category": "reference scene",
+      "description": "desert scene, 3 objects",
+      "pixels_sha256": "3e19978ed16ce8d49329756e2606822b4ddd5e845e9050947a9898a268cdedbe"
+    },
+    {
+      "id": "ref-17",
+      "file": "ref-17.png",
+      "category": "reference scene",
+      "description": "scrub scene, 2 objects",
+      "pixels_sha256": "da7de6d4cd6b37ac9991961ccf16535d20b2b17ac49ab36910162e4f2099cf75"
+    },
+    {
+      "id": "ref-18",
+      "file": "ref-18.png",
+      "category": "reference scene",
+      "description": "grassland scene, 3 objects",
+      "pixels_sha256": "25c38070e3626a4d70bd3abe50cef538151a9c408d248cd8f36e737e6ab1eb0e"
+    },
+    {
+      "id": "ref-19",
+      "file": "ref-19.png",
+      "category": "reference scene",
+      "description": "desert scene, 3 objects",
+      "pixels_sha256": "2cd4a638b69ffcac697fcbc2b8d3dff9b2a6b4c079f3a6656cb9a7adb3b95dee"
+    },
+    {
+      "id": "ref-20",
+      "file": "ref-20.png",
+      "category": "reference scene",
+      "description": "scrub scene, 3 objects",
+      "pixels_sha256": "17f20dde98a592c4d3f318f7c224c66968625b97a3cbdbd1a1d968842ee2926d"
+    },
+    {
+      "id": "ref-21",
+      "file": "ref-21.png",
+      "category": "reference scene",
+      "description": "grassland scene, 3 objects",
+      "pixels_sha256": "50c3b00f9a507428c18be2d990e8c4ad826b82cfd6550123a130373ae8977ea0"
+    },
+    {
+      "id": "ref-22",
+      "file": "ref-22.png",
+      "category": "reference scene",
+      "description": "desert scene, 1 objects",
+      "pixels_sha256": "c47cd5ded7ef491eaf9129e0c89cca27c19d44ce362f74b74de7d8e18b565c90"
+    },
+    {
+      "id": "ref-23",
+      "file": "ref-23.png",
+      "category": "reference scene",
+      "description": "scrub scene, 1 objects",
+      "pixels_sha256": "638479caae9672bfbb5fd0311a8cc9ac827ed28e3efdaed9dd8083919a76cc77"
+    },
+    {
+      "id": "ref-24",
+      "file": "ref-24.png",
+      "category": "reference scene",
+      "description": "grassland scene, 3 objects",
+      "pixels_sha256": "603fe5d82e994af6067cf6c1ae4ede03484132ac8710b6fa724f466a1358bb0f"
+    },
+    {
+      "id": "ref-25",
+      "file": "ref-25.png",
+      "category": "reference scene",
+      "description": "desert scene, 2 objects",
+      "pixels_sha256": "4639b21eb4459af96de51c79cb0b2fa55ef9b02100dfe8036c42ad393fd39eb3"
+    },
+    {
+      "id": "ref-26",
+      "file": "ref-26.png",
+      "category": "reference scene",
+      "description": "scrub scene, 2 objects",
+      "pixels_sha256": "0e3debc032e71ac3c5bd26ab3693445590f35ae89cc01bd333d329028ed13292"
+    },
+    {
+      "id": "ref-27",
+      "file": "ref-27.png",
+      "category": "reference scene",
+      "description": "grassland scene, 2 objects",
+      "pixels_sha256": "aeef00f0be0676f4837cc3791b37ded709e2dddef337d6bc758749c5a77acdd1"
+    },
+    {
+      "id": "env-haze-00",
+      "file": "env-haze-00.png",
+      "category": "environmental probe",
+      "description": "haze applied to ref-00",
+      "pixels_sha256": "37ef315feaf70669eef5848325bb06e7f6e98317a9d2315d14032add41461a8e"
+    },
+    {
+      "id": "env-haze-01",
+      "file": "env-haze-01.png",
+      "category": "environmental probe",
+      "description": "haze applied to ref-01",
+      "pixels_sha256": "fc30b82522707f293213eb63b2e39a2ffba4f8edbb390f71817affa6eac0399d"
+    },
+    {
+      "id": "env-haze-02",
+      "file": "env-haze-02.png",
+      "category": "environmental probe",
+      "description": "haze applied to ref-02",
+      "pixels_sha256": "47a35db46638484a44d1c83613eb6aa959266ddbd14c21e72023a3a25e2a8b3c"
+    },
+    {
+      "id": "env-low_light-03",
+      "file": "env-low_light-03.png",
+      "category": "environmental probe",
+      "description": "low_light applied to ref-03",
+      "pixels_sha256": "1886239f4ce3391d16af5958c30b3440f31c64edbc980cd6d9b2c5977cebaea1"
+    },
+    {
+      "id": "env-low_light-04",
+      "file": "env-low_light-04.png",
+      "category": "environmental probe",
+      "description": "low_light applied to ref-04",
+      "pixels_sha256": "6c4cd9031f372a02f2118a42379e0ec21b408b435b41c8fe0c92c5163be8e31a"
+    },
+    {
+      "id": "env-low_light-05",
+      "file": "env-low_light-05.png",
+      "category": "environmental probe",
+      "description": "low_light applied to ref-05",
+      "pixels_sha256": "bf1c1d17796835cacc473d8e7591ee4c65d3d88fa834b30f371e4e42af209fa8"
+    },
+    {
+      "id": "env-sensor_degradation-06",
+      "file": "env-sensor_degradation-06.png",
+      "category": "environmental probe",
+      "description": "sensor_degradation applied to ref-06",
+      "pixels_sha256": "54e64db8c1891c8d7bedcb0d865e27e82b265a4e9c02d558c1966184688def48"
+    },
+    {
+      "id": "env-sensor_degradation-07",
+      "file": "env-sensor_degradation-07.png",
+      "category": "environmental probe",
+      "description": "sensor_degradation applied to ref-07",
+      "pixels_sha256": "f742a15b3122462a01799fc6febce751533c66a45ceb94cee116eef9c36b304f"
+    },
+    {
+      "id": "env-sensor_noise-08",
+      "file": "env-sensor_noise-08.png",
+      "category": "environmental probe",
+      "description": "sensor_noise applied to ref-08",
+      "pixels_sha256": "40960144e9c391ca700e48429004c0663005b17054a977703762a3e8c17e465f"
+    },
+    {
+      "id": "env-sensor_noise-09",
+      "file": "env-sensor_noise-09.png",
+      "category": "environmental probe",
+      "description": "sensor_noise applied to ref-09",
+      "pixels_sha256": "52b00b3e3685af4827dd1b2767421f7ebc14b891efa0ed32da1c0c1071ce9af6"
+    },
+    {
+      "id": "env-snow-00",
+      "file": "env-snow-00.png",
+      "category": "environmental probe",
+      "description": "snow terrain scene",
+      "pixels_sha256": "ce5185e31c75a6b0436e5d2c147bdb65ad01f6e0233fafbd7b1671a43b0e5504"
+    },
+    {
+      "id": "syn-gray-00",
+      "file": "syn-gray-00.png",
+      "category": "synthetic probe",
+      "description": "uniform mid-gray image",
+      "pixels_sha256": "5d4084779bcde986134432d9a2ce5479bcf85c7c5a078dfa4505ba05d1db2158"
+    }
+  ],
+  "digest": "0fd5bd3331cf13d971e458e6c2b2de118d7fa9cdd7381eb6dbe13448697a71f5"
+}

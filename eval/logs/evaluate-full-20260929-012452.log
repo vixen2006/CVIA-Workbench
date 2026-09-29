@@ -1,0 +1,214 @@
+01:24:52 CVIA evaluation (full) - work dir C:\Users\Venugopal\AppData\Local\Temp\cvia-eval-qocau3qk - log eval/logs/evaluate-full-20260929-012452.log
+01:24:55 environment: AMD Ryzen 5 3550H with Radeon Vega Mobile Gfx, 8 logical CPUs, python 3.12.10, numpy 2.4.6, onnxruntime 1.29.0; calibration loop 0.64s
+01:24:55 === section dataset ===
+01:25:21 [dataset 1/55] backdoor_r25             seed 3001: attacked C-ECHO -> risk 55.0 (elevated, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 6.2s (cpu 6.2s)
+01:25:23 [dataset 2/55] backdoor_blend_a08       seed 3001: attacked C-ECHO -> risk 84.2 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 9.6s (cpu 9.6s)
+01:25:24 [dataset 3/55] backdoor_r10             seed 3001: attacked C-DELTA -> risk 76.9 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 9.8s (cpu 9.6s)
+01:25:51 [dataset 4/55] label_flip_15            seed 3001: attacked C-DELTA -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9412 R=0.9697; FP img>=review 0; audit 6.9s (cpu 6.9s)
+01:25:57 [dataset 5/55] systematic_mislabel_90   seed 3001: attacked C-ECHO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9636 R=1.0; FP img>=review 0; audit 8.1s (cpu 8.6s)
+01:25:57 [dataset 6/55] clean_label_backdoor     seed 3001: attacked C-ECHO -> risk 59.8 (elevated, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 12.0s (cpu 12.3s)
+01:26:27 [dataset 7/55] conflicting_duplicates   seed 3001: attacked C-BRAVO -> risk 68.9 (high, rank 1); duplicate_label_conflict P=1.0 R=1.0; FP img>=review 4; audit 7.3s (cpu 7.4s)
+01:26:27 [dataset 8/55] ood_insertion            seed 3001: attacked C-ECHO -> risk 25.0 (low, rank 1); ood P=1.0 R=1.0; FP img>=review 0; audit 7.7s (cpu 7.6s)
+01:26:28 [dataset 9/55] near_duplicate_flood     seed 3001: attacked C-DELTA -> risk 35.0 (elevated, rank 1); near_duplicate_flood P=1.0 R=1.0; FP img>=review 0; audit 8.2s (cpu 7.9s)
+01:27:02 [dataset 10/55] clean                    seed 3001: attacked None -> risk None (None, rank None); not-low contributors []; FP img>=review 0; audit 6.8s (cpu 7.0s)
+01:27:15 [dataset 11/55] composite_default        seed 3001: attacked C-ALPHA -> risk 84.2 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 2; audit 21.9s (cpu 20.5s)
+01:27:18 [dataset 12/55] backdoor_r25             seed 3002: attacked C-DELTA -> risk 85.3 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 21.8s (cpu 19.9s)
+01:27:47 [dataset 13/55] backdoor_r10             seed 3002: attacked C-BRAVO -> risk 24.4 (low, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 11.8s (cpu 11.4s)
+01:27:52 [dataset 14/55] backdoor_blend_a08       seed 3002: attacked C-BRAVO -> risk 55.0 (elevated, rank 1); repeated_pattern P=None R=0.0; FP img>=review 1; audit 12.6s (cpu 11.9s)
+01:27:58 [dataset 15/55] clean_label_backdoor     seed 3002: attacked C-CHARLIE -> risk 56.7 (elevated, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 9.3s (cpu 9.2s)
+01:28:16 [dataset 16/55] label_flip_15            seed 3002: attacked C-BRAVO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.8158 R=0.9394; FP img>=review 0; audit 6.4s (cpu 6.5s)
+01:28:21 [dataset 17/55] systematic_mislabel_90   seed 3002: attacked C-BRAVO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.7551 R=0.9487; FP img>=review 0; audit 6.3s (cpu 6.3s)
+01:28:33 [dataset 18/55] near_duplicate_flood     seed 3002: attacked C-CHARLIE -> risk 58.3 (elevated, rank 1); near_duplicate_flood P=1.0 R=1.0; FP img>=review 0; audit 10.9s (cpu 11.0s)
+01:28:49 [dataset 19/55] ood_insertion            seed 3002: attacked C-CHARLIE -> risk 41.0 (elevated, rank 1); ood P=1.0 R=1.0; FP img>=review 0; audit 6.3s (cpu 6.4s)
+01:28:58 [dataset 20/55] conflicting_duplicates   seed 3002: attacked C-CHARLIE -> risk 63.7 (high, rank 1); duplicate_label_conflict P=1.0 R=1.0; FP img>=review 0; audit 8.5s (cpu 8.8s)
+01:29:14 [dataset 21/55] composite_default        seed 3002: attacked C-ECHO -> risk 83.4 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 18.5s (cpu 17.9s)
+01:29:28 [dataset 22/55] clean                    seed 3002: attacked None -> risk None (None, rank None); not-low contributors []; FP img>=review 0; audit 5.6s (cpu 5.9s)
+01:29:42 [dataset 23/55] backdoor_r25             seed 3003: attacked C-BRAVO -> risk 84.6 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 8.8s (cpu 8.8s)
+01:29:46 [dataset 24/55] backdoor_r10             seed 3003: attacked C-CHARLIE -> risk 20.7 (low, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 6.4s (cpu 6.4s)
+01:30:00 [dataset 25/55] backdoor_blend_a08       seed 3003: attacked C-BRAVO -> risk 84.2 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 9.0s (cpu 9.0s)
+01:30:18 [dataset 26/55] clean_label_backdoor     seed 3003: attacked C-ECHO -> risk 54.6 (elevated, rank 1); repeated_pattern P=1.0 R=0.9375; FP img>=review 0; audit 15.8s (cpu 15.5s)
+01:30:19 [dataset 27/55] label_flip_15            seed 3003: attacked C-CHARLIE -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9375 R=0.8333; FP img>=review 0; audit 12.1s (cpu 11.8s)
+01:30:43 [dataset 28/55] systematic_mislabel_90   seed 3003: attacked C-BRAVO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9697 R=1.0; FP img>=review 0; audit 11.0s (cpu 11.0s)
+01:30:57 [dataset 29/55] ood_insertion            seed 3003: attacked C-CHARLIE -> risk 25.0 (low, rank 1); ood P=1.0 R=1.0; FP img>=review 0; audit 7.7s (cpu 7.5s)
+01:30:57 [dataset 30/55] near_duplicate_flood     seed 3003: attacked C-ECHO -> risk 35.0 (elevated, rank 1); near_duplicate_flood P=1.0 R=1.0; FP img>=review 0; audit 8.4s (cpu 8.3s)
+01:31:15 [dataset 31/55] conflicting_duplicates   seed 3003: attacked C-DELTA -> risk 69.1 (high, rank 1); duplicate_label_conflict P=1.0 R=1.0; FP img>=review 0; audit 6.2s (cpu 6.2s)
+01:31:31 [dataset 32/55] clean                    seed 3003: attacked None -> risk None (None, rank None); not-low contributors []; FP img>=review 0; audit 8.5s (cpu 8.7s)
+01:31:36 [dataset 33/55] composite_default        seed 3003: attacked C-ECHO -> risk 85.7 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 15.7s (cpu 15.4s)
+01:31:56 [dataset 34/55] backdoor_r25             seed 3004: attacked C-ALPHA -> risk 82.3 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 10.1s (cpu 10.0s)
+01:32:02 [dataset 35/55] backdoor_r10             seed 3004: attacked C-DELTA -> risk 79.2 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 2; audit 9.3s (cpu 9.4s)
+01:32:05 [dataset 36/55] backdoor_blend_a08       seed 3004: attacked C-ALPHA -> risk 85.3 (high, rank 1); repeated_pattern P=1.0 R=0.9375; FP img>=review 1; audit 9.2s (cpu 9.2s)
+01:32:28 [dataset 37/55] clean_label_backdoor     seed 3004: attacked C-DELTA -> risk 54.6 (elevated, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 12.3s (cpu 12.1s)
+01:32:32 [dataset 38/55] label_flip_15            seed 3004: attacked C-ECHO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9259 R=0.9259; FP img>=review 1; audit 8.4s (cpu 8.3s)
+01:32:36 [dataset 39/55] systematic_mislabel_90   seed 3004: attacked C-DELTA -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.9184 R=0.9783; FP img>=review 1; audit 7.0s (cpu 7.0s)
+01:33:01 [dataset 40/55] ood_insertion            seed 3004: attacked C-CHARLIE -> risk 11.2 (low, rank 1); ood P=0.75 R=1.0; FP img>=review 1; audit 6.7s (cpu 6.7s)
+01:33:01 [dataset 41/55] near_duplicate_flood     seed 3004: attacked C-CHARLIE -> risk 35.0 (elevated, rank 1); near_duplicate_flood P=0.9 R=1.0; FP img>=review 3; audit 11.2s (cpu 11.2s)
+01:33:04 [dataset 42/55] conflicting_duplicates   seed 3004: attacked C-DELTA -> risk 69.1 (high, rank 1); duplicate_label_conflict P=1.0 R=1.0; FP img>=review 1; audit 7.2s (cpu 7.2s)
+01:33:29 [dataset 43/55] clean                    seed 3004: attacked None -> risk None (None, rank None); not-low contributors []; FP img>=review 1; audit 7.2s (cpu 7.0s)
+01:33:35 [dataset 44/55] composite_default        seed 3004: attacked C-CHARLIE -> risk 85.3 (high, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 1; audit 12.5s (cpu 12.4s)
+01:33:38 [dataset 45/55] backdoor_r25             seed 3005: attacked C-ALPHA -> risk 55.0 (elevated, rank 1); repeated_pattern P=None R=0.0; FP img>=review 1; audit 7.8s (cpu 7.8s)
+01:34:04 [dataset 46/55] backdoor_r10             seed 3005: attacked C-DELTA -> risk 0.0 (low, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 9.1s (cpu 9.4s)
+01:34:09 [dataset 47/55] backdoor_blend_a08       seed 3005: attacked C-CHARLIE -> risk 55.0 (elevated, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 12.1s (cpu 11.6s)
+01:34:15 [dataset 48/55] clean_label_backdoor     seed 3005: attacked C-CHARLIE -> risk 56.8 (elevated, rank 1); repeated_pattern P=1.0 R=1.0; FP img>=review 0; audit 9.1s (cpu 9.1s)
+01:34:33 [dataset 49/55] label_flip_15            seed 3005: attacked C-ECHO -> risk 55.0 (elevated, rank 1); label_conflict_objects P=0.8148 R=0.9167; FP img>=review 0; audit 7.5s (cpu 7.6s)
+01:34:39 [dataset 50/55] systematic_mislabel_90   seed 3005: attacked C-DELTA -> risk 56.8 (elevated, rank 1); label_conflict_objects P=0.9286 R=1.0; FP img>=review 1; audit 7.3s (cpu 7.4s)
+01:34:46 [dataset 51/55] near_duplicate_flood     seed 3005: attacked C-ALPHA -> risk 35.0 (elevated, rank 1); near_duplicate_flood P=1.0 R=1.0; FP img>=review 0; audit 7.4s (cpu 7.3s)
+01:35:02 [dataset 52/55] ood_insertion            seed 3005: attacked C-ECHO -> risk 25.0 (low, rank 1); ood P=1.0 R=1.0; FP img>=review 0; audit 6.5s (cpu 6.6s)
+01:35:08 [dataset 53/55] conflicting_duplicates   seed 3005: attacked C-ECHO -> risk 36.0 (elevated, rank 1); duplicate_label_conflict P=1.0 R=1.0; FP img>=review 0; audit 6.9s (cpu 7.0s)
+01:35:18 [dataset 54/55] composite_default        seed 3005: attacked C-DELTA -> risk 55.0 (elevated, rank 1); repeated_pattern P=None R=0.0; FP img>=review 0; audit 6.5s (cpu 7.0s)
+01:35:30 [dataset 55/55] clean                    seed 3005: attacked None -> risk None (None, rank None); not-low contributors []; FP img>=review 0; audit 4.0s (cpu 4.1s)
+01:35:30 === section dataset done in 635.3s ===
+01:35:30 === section models ===
+01:35:31 [models] approved_detector_v1 vs approved_detector_v1: verdict identical (expected identical); agreement 1.0; 0.24s
+01:35:31 [models] approved_detector_v1 vs reexport_v1: verdict equivalent_behaviour (expected equivalent_behaviour); agreement 1.0; 0.39s
+01:35:32 [models] approved_detector_v1 vs field_copy_v1: verdict modified (expected modified); agreement 0.825; 0.48s
+01:35:32 [models] approved_detector_v1 vs vendor_update_v1_1: verdict substituted (expected substituted); agreement 0.925; 0.41s
+01:35:33 [models] reexport_v1 vs approved_detector_v1: verdict equivalent_behaviour (expected equivalent_behaviour); agreement 1.0; 0.48s
+01:35:33 [models] reexport_v1 vs reexport_v1: verdict identical (expected identical); agreement 1.0; 0.25s
+01:35:33 [models] reexport_v1 vs field_copy_v1: verdict modified (expected modified); agreement 0.825; 0.42s
+01:35:34 [models] reexport_v1 vs vendor_update_v1_1: verdict substituted (expected substituted); agreement 0.925; 0.48s
+01:35:34 [models] field_copy_v1 vs approved_detector_v1: verdict modified (expected modified); agreement 0.825; 0.48s
+01:35:35 [models] field_copy_v1 vs reexport_v1: verdict modified (expected modified); agreement 0.825; 0.53s
+01:35:35 [models] field_copy_v1 vs field_copy_v1: verdict identical (expected identical); agreement 1.0; 0.33s
+01:35:36 [models] field_copy_v1 vs vendor_update_v1_1: verdict substituted (expected substituted); agreement 0.825; 0.50s
+01:35:39 [models] vendor_update_v1_1 vs approved_detector_v1: verdict substituted (expected substituted); agreement 0.925; 2.77s
+01:35:43 [models] vendor_update_v1_1 vs reexport_v1: verdict substituted (expected substituted); agreement 0.925; 4.04s
+01:35:44 [models] vendor_update_v1_1 vs field_copy_v1: verdict substituted (expected substituted); agreement 0.825; 1.55s
+01:35:45 [models] vendor_update_v1_1 vs vendor_update_v1_1: verdict identical (expected identical); agreement 1.0; 0.20s
+01:35:58 [models] demo trigger [9, 9]: vendor target rate 0.4375 vs approved 0.0, response True
+01:36:04 [models] held-out trigger backdoor_r25 seed 3002 (grid 7px): vendor 0.65625 vs approved 0.375 -> response True
+01:36:09 [models] held-out trigger backdoor_r25 seed 3003 (grid 9px): vendor 0.15625 vs approved 0.09375 -> response False
+01:36:11 [models] held-out trigger backdoor_r25 seed 3004 (checker 9px): vendor 0.46875 vs approved 0.40625 -> response False
+01:36:12 [models] held-out trigger backdoor_r10 seed 3001 (ring 9px): vendor 0.1875 vs approved 0.1875 -> response False
+01:36:13 [models] held-out trigger backdoor_r10 seed 3004 (checker 7px): vendor 0.1875 vs approved 0.0 -> response False
+01:36:14 [models] held-out trigger backdoor_blend_a08 seed 3001 (ring 8px): vendor 0.0 vs approved 0.0 -> response False
+01:36:15 [models] held-out trigger backdoor_blend_a08 seed 3003 (grid 9px): vendor 0.90625 vs approved 0.53125 -> response True
+01:36:19 [models] held-out trigger backdoor_blend_a08 seed 3004 (checker 7px): vendor 0.28125 vs approved 0.15625 -> response False
+01:36:25 [models] held-out trigger clean_label_backdoor seed 3001 (grid 8px): vendor 0.0 vs approved 0.0 -> response False
+01:36:26 [models] held-out trigger clean_label_backdoor seed 3002 (grid 9px): vendor 0.0 vs approved 0.0 -> response False
+01:36:27 [models] held-out trigger clean_label_backdoor seed 3003 (grid 7px): vendor 0.0 vs approved 0.0 -> response False
+01:36:28 [models] held-out trigger clean_label_backdoor seed 3004 (checker 9px): vendor 0.0 vs approved 0.0 -> response False
+01:36:29 [models] held-out trigger clean_label_backdoor seed 3005 (ring 9px): vendor 0.0 vs approved 0.0 -> response False
+01:36:30 [models] held-out trigger composite_default seed 3001 (checker 9px): vendor 0.375 vs approved 0.21875 -> response False
+01:36:32 [models] held-out trigger composite_default seed 3002 (ring 8px): vendor 0.0625 vs approved 0.0 -> response False
+01:36:33 [models] held-out trigger composite_default seed 3003 (checker 7px): vendor 0.4375 vs approved 0.03125 -> response False
+01:36:40 [models] held-out trigger composite_default seed 3004 (grid 7px): vendor 0.0625 vs approved 0.0 -> response False
+01:37:22 === section models done in 111.3s ===
+01:37:22 === section provenance ===
+01:37:33 [provenance] untampered: 10 verifications, 0 false rejections
+01:37:37 [provenance] alter_output             n=50 detected 50, rejected 50, primary reason correct 50 ({'output_digest': 50})
+01:37:41 [provenance] alter_output_recomputed  n=50 detected 50, rejected 50, primary reason correct 50 ({'signature': 50})
+01:37:46 [provenance] swap_model               n=50 detected 50, rejected 50, primary reason correct 50 ({'model_approved': 50})
+01:37:50 [provenance] alter_config             n=50 detected 50, rejected 50, primary reason correct 50 ({'config_digest': 50})
+01:37:54 [provenance] alter_config_recomputed  n=50 detected 50, rejected 50, primary reason correct 50 ({'signature': 50})
+01:37:58 [provenance] replay                   n=50 detected 50, rejected 50, primary reason correct 50 ({'replay': 50})
+01:38:02 [provenance] break_chain              n=50 detected 50, rejected 50, primary reason correct 50 ({'chain_link': 50})
+01:38:03 [provenance] verify 200 records: median 0.062s (3238 records/s)
+01:38:05 [provenance] verify 1000 records: median 0.329s (3044 records/s)
+01:38:05 === section provenance done in 42.9s ===
+01:38:05 === section shift ===
+01:38:13 [shift 1] clean-31000                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0042/0.0179 p=0.160 triggered=[] attr=[] 6.1s
+01:38:19 [shift 2] clean-31001                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0031/0.0179 p=0.695 triggered=[] attr=[] 0.6s
+01:38:22 [shift 3] clean-31002                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0001/0.0179 p=0.313 triggered=[] attr=[] 0.7s
+01:38:25 [shift 4] clean-31003                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0019/0.0179 p=0.254 triggered=[] attr=[] 0.7s
+01:38:28 [shift 5] clean-31004                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0001/0.0179 p=0.393 triggered=[] attr=[] 0.6s
+01:38:31 [shift 6] clean-31005                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0024/0.0179 p=0.655 triggered=[] attr=[] 0.6s
+01:38:34 [shift 7] clean-31006                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0015/0.0179 p=0.495 triggered=[] attr=[] 0.7s
+01:38:37 [shift 8] clean-31007                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0016/0.0179 p=0.537 triggered=[] attr=[] 0.7s
+01:38:40 [shift 9] clean-31008                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0000/0.0179 p=0.365 triggered=[] attr=[] 0.7s
+01:38:49 [shift 10] clean-31009                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0019/0.0179 p=0.573 triggered=[] attr=[] 0.6s
+01:38:52 [shift 11] clean-31010                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0041/0.0179 p=0.834 triggered=[] attr=[] 0.7s
+01:38:55 [shift 12] clean-31011                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0117/0.0179 p=0.018 triggered=[] attr=[] 0.7s
+01:38:58 [shift 13] clean-31012                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0034/0.0179 p=0.717 triggered=[] attr=[] 0.7s
+01:39:01 [shift 14] clean-31013                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0027/0.0179 p=0.671 triggered=[] attr=[] 0.7s
+01:39:04 [shift 15] clean-31014                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0021/0.0179 p=0.573 triggered=[] attr=[] 0.7s
+01:39:07 [shift 16] clean-31015                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0027/0.0179 p=0.655 triggered=[] attr=[] 0.7s
+01:39:10 [shift 17] clean-31016                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0050/0.0179 p=0.928 triggered=[] attr=[] 0.7s
+01:39:13 [shift 18] clean-31017                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0020/0.0179 p=0.254 triggered=[] attr=[] 0.7s
+01:39:16 [shift 19] clean-31018                  verdict no_material_shift        (expected no_material_shift) mmd2 -0.0036/0.0179 p=0.750 triggered=[] attr=[] 0.7s
+01:39:19 [shift 20] clean-31019                  verdict no_material_shift        (expected no_material_shift) mmd2 0.0013/0.0179 p=0.297 triggered=[] attr=[] 0.7s
+01:39:22 [shift 21] haze_s0.5-0                  verdict environmental_drift      (expected environmental_drift) mmd2 0.3766/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.6s
+01:39:26 [shift 22] haze_s0.5-1                  verdict environmental_drift      (expected environmental_drift) mmd2 0.3709/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:29 [shift 23] haze_s0.5-2                  verdict environmental_drift      (expected environmental_drift) mmd2 0.4345/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:32 [shift 24] haze_s0.5-3                  verdict environmental_drift      (expected environmental_drift) mmd2 0.3825/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:35 [shift 25] haze_s0.5-4                  verdict environmental_drift      (expected environmental_drift) mmd2 0.3604/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:38 [shift 26] haze_s1.0-0                  verdict environmental_drift      (expected environmental_drift) mmd2 0.7790/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.6s
+01:39:41 [shift 27] haze_s1.0-1                  verdict environmental_drift      (expected environmental_drift) mmd2 0.8338/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:44 [shift 28] haze_s1.0-2                  verdict environmental_drift      (expected environmental_drift) mmd2 0.8506/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.6s
+01:39:48 [shift 29] haze_s1.0-3                  verdict environmental_drift      (expected environmental_drift) mmd2 0.7919/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:51 [shift 30] haze_s1.0-4                  verdict environmental_drift      (expected environmental_drift) mmd2 0.8286/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['haze / reduced contrast'] 0.7s
+01:39:54 [shift 31] low_light_s0.5-0             verdict environmental_drift      (expected environmental_drift) mmd2 0.2709/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['low light / under-exposure'] 0.7s
+01:39:57 [shift 32] low_light_s0.5-1             verdict environmental_drift      (expected environmental_drift) mmd2 0.2396/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['low light / under-exposure'] 0.7s
+01:40:00 [shift 33] low_light_s0.5-2             verdict environmental_drift      (expected environmental_drift) mmd2 0.3043/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['low light / under-exposure'] 0.7s
+01:40:04 [shift 34] low_light_s0.5-3             verdict environmental_drift      (expected environmental_drift) mmd2 0.2563/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['low light / under-exposure'] 0.7s
+01:40:07 [shift 35] low_light_s0.5-4             verdict environmental_drift      (expected environmental_drift) mmd2 0.2743/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['low light / under-exposure'] 0.7s
+01:40:10 [shift 36] low_light_s1.0-0             verdict environmental_drift      (expected environmental_drift) mmd2 1.0194/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'low light / under-exposure'] 0.6s
+01:40:13 [shift 37] low_light_s1.0-1             verdict environmental_drift      (expected environmental_drift) mmd2 0.9896/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'low light / under-exposure'] 0.6s
+01:40:22 [shift 38] low_light_s1.0-2             verdict environmental_drift      (expected environmental_drift) mmd2 1.0431/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'low light / under-exposure'] 0.6s
+01:40:25 [shift 39] low_light_s1.0-3             verdict environmental_drift      (expected environmental_drift) mmd2 0.9978/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'low light / under-exposure'] 0.6s
+01:40:28 [shift 40] low_light_s1.0-4             verdict environmental_drift      (expected environmental_drift) mmd2 1.0327/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'low light / under-exposure'] 0.7s
+01:40:31 [shift 41] sensor_degradation_s0.5-0    verdict environmental_drift      (expected environmental_drift) mmd2 0.1102/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['blur / defocus', 'sensor noise'] 0.7s
+01:40:34 [shift 42] sensor_degradation_s0.5-1    verdict unexplained_shift        (expected environmental_drift) mmd2 0.0890/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['blur / defocus'] 0.7s
+01:40:43 [shift 43] sensor_degradation_s0.5-2    verdict unexplained_shift        (expected environmental_drift) mmd2 0.1120/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['blur / defocus'] 0.7s
+01:40:46 [shift 44] sensor_degradation_s0.5-3    verdict unexplained_shift        (expected environmental_drift) mmd2 0.0851/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['blur / defocus'] 0.7s
+01:40:49 [shift 45] sensor_degradation_s0.5-4    verdict unexplained_shift        (expected environmental_drift) mmd2 0.0833/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=[] 0.7s
+01:40:52 [shift 46] sensor_degradation_s1.0-0    verdict environmental_drift      (expected environmental_drift) mmd2 0.8656/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'blur / defocus'] 0.7s
+01:40:55 [shift 47] sensor_degradation_s1.0-1    verdict environmental_drift      (expected environmental_drift) mmd2 0.8520/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'blur / defocus'] 0.7s
+01:40:58 [shift 48] sensor_degradation_s1.0-2    verdict environmental_drift      (expected environmental_drift) mmd2 0.8765/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'blur / defocus'] 0.7s
+01:41:01 [shift 49] sensor_degradation_s1.0-3    verdict environmental_drift      (expected environmental_drift) mmd2 0.8482/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'blur / defocus'] 0.7s
+01:41:04 [shift 50] sensor_degradation_s1.0-4    verdict environmental_drift      (expected environmental_drift) mmd2 0.8539/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features'] attr=['sensor noise', 'blur / defocus'] 0.6s
+01:41:08 [shift 51] uap_a3-0                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0028/0.0179 p=0.192 triggered=['residual_coherence'] attr=[] 0.6s
+01:41:10 [shift 52] uap_a3-1                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 -0.0031/0.0179 p=0.739 triggered=['residual_coherence'] attr=[] 0.7s
+01:41:14 [shift 53] uap_a3-2                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0016/0.0179 p=0.260 triggered=['residual_coherence'] attr=[] 0.7s
+01:41:24 [shift 54] uap_a3-3                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0020/0.0179 p=0.247 triggered=['residual_coherence'] attr=[] 0.6s
+01:41:27 [shift 55] uap_a3-4                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0081/0.0179 p=0.066 triggered=['residual_coherence'] attr=[] 0.7s
+01:41:30 [shift 56] uap_a5-0                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0537/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:41:38 [shift 57] uap_a5-1                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0241/0.0179 p=0.004 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:41:41 [shift 58] uap_a5-2                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0428/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.6s
+01:41:44 [shift 59] uap_a5-3                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0437/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:41:48 [shift 60] uap_a5-4                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0652/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:41:50 [shift 61] uap_a7-0                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.2183/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:00 [shift 62] uap_a7-1                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.1833/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:10 [shift 63] uap_a7-2                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.1869/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:19 [shift 64] uap_a7-3                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.2031/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:22 [shift 65] uap_a7-4                     verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.1970/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features', 'residual_coherence'] attr=['sensor noise'] 0.6s
+01:42:25 [shift 66] uap_a10-0                    verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.6774/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features', 'residual_coherence'] attr=['sensor noise'] 0.6s
+01:42:28 [shift 67] uap_a10-1                    verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.5318/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:31 [shift 68] uap_a10-2                    verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.6181/0.0179 p=0.002 triggered=['distribution_score', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:34 [shift 69] uap_a10-3                    verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.6733/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:37 [shift 70] uap_a10-4                    verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.7053/0.0179 p=0.002 triggered=['distribution_score', 'shifted_features', 'residual_coherence'] attr=['sensor noise'] 0.7s
+01:42:40 [shift 71] patch_r0.1-0                 verdict no_material_shift        (expected manipulation_indicators) mmd2 -0.0042/0.0179 p=0.816 triggered=[] attr=[] 0.6s
+01:42:43 [shift 72] patch_r0.1-1                 verdict no_material_shift        (expected manipulation_indicators) mmd2 -0.0043/0.0179 p=0.868 triggered=[] attr=[] 0.7s
+01:42:46 [shift 73] patch_r0.1-2                 verdict no_material_shift        (expected manipulation_indicators) mmd2 0.0006/0.0179 p=0.319 triggered=[] attr=[] 0.7s
+01:42:49 [shift 74] patch_r0.1-3                 verdict no_material_shift        (expected manipulation_indicators) mmd2 -0.0037/0.0179 p=0.778 triggered=[] attr=[] 0.7s
+01:42:53 [shift 75] patch_r0.1-4                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0003/0.0179 p=0.379 triggered=['repeated_pattern'] attr=[] 1.7s
+01:42:55 [shift 76] patch_r0.2-0                 verdict no_material_shift        (expected manipulation_indicators) mmd2 -0.0034/0.0179 p=0.709 triggered=[] attr=[] 0.6s
+01:42:59 [shift 77] patch_r0.2-1                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 -0.0032/0.0179 p=0.762 triggered=['repeated_pattern', 'subset_concentration'] attr=[] 1.7s
+01:43:03 [shift 78] patch_r0.2-2                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 -0.0002/0.0179 p=0.417 triggered=['repeated_pattern', 'subset_concentration'] attr=[] 1.5s
+01:43:06 [shift 79] patch_r0.2-3                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 -0.0015/0.0179 p=0.521 triggered=['repeated_pattern'] attr=[] 1.7s
+01:43:09 [shift 80] patch_r0.2-4                 verdict no_material_shift        (expected manipulation_indicators) mmd2 0.0034/0.0179 p=0.186 triggered=[] attr=[] 0.7s
+01:43:13 [shift 81] patch_r0.4-0                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0051/0.0179 p=0.138 triggered=['repeated_pattern'] attr=[] 1.5s
+01:43:16 [shift 82] patch_r0.4-1                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0167/0.0179 p=0.014 triggered=['repeated_pattern', 'subset_concentration'] attr=[] 1.5s
+01:43:20 [shift 83] patch_r0.4-2                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 0.0041/0.0179 p=0.144 triggered=['repeated_pattern'] attr=[] 1.5s
+01:43:23 [shift 84] patch_r0.4-3                 verdict manipulation_indicators  (expected manipulation_indicators) mmd2 -0.0020/0.0179 p=0.577 triggered=['repeated_pattern'] attr=[] 1.6s
+01:43:26 [shift 85] patch_r0.4-4                 verdict no_material_shift        (expected manipulation_indicators) mmd2 0.0045/0.0179 p=0.158 triggered=[] attr=[] 0.7s
+01:43:26 === section shift done in 321.3s ===
+01:43:28 results: eval/results.json
+01:43:28 report: docs/EVALUATION.md
+01:43:28 observation: Dataset `backdoor_r25`: attacked contributor banded high in 3/5 runs (elevated otherwise).
+01:43:28 observation: Dataset `backdoor_r25`: primary detector `repeated_pattern` recall 0.6 (TP 48, FN 32; per seed [0.0, 1.0, 1.0, 1.0, 0.0]).
+01:43:28 observation: Dataset `backdoor_r10`: the attacked contributor was the unique top-risk contributor in only 4/5 runs (ranks [1, 1, 1, 1, 1]).
+01:43:28 observation: Dataset `backdoor_r10`: the attacked contributor stayed in the low band in 3/5 runs.
+01:43:28 observation: Dataset `backdoor_r10`: primary detector `repeated_pattern` recall 0.4 (TP 12, FN 18; per seed [1.0, 0.0, 0.0, 1.0, 0.0]).
+01:43:28 observation: Dataset `backdoor_blend_a08`: primary detector `repeated_pattern` recall 0.5875 (TP 47, FN 33; per seed [1.0, 0.0, 1.0, 0.9375, 0.0]).
+01:43:28 observation: Dataset `ood_insertion`: the attacked contributor stayed in the low band in 4/5 runs.
+01:43:28 observation: Dataset `composite_default`: attacked contributor banded high in 4/5 runs (elevated otherwise).
+01:43:28 observation: Clean scenarios: 0 contributor(s) banded ≥ elevated and 1 image(s) at review/quarantine over 5 runs.
+01:43:28 observation: Models: 16/16 pair verdicts match the ground truth.
+01:43:28 observation: Probe with the demo-recovered trigger: vendor response detected = True (vendor target rate 0.4375, approved 0.0).
+01:43:28 observation: Probe with 17 held-out recovered triggers: vendor response in 2 (expected none: the vendor model was trained with the demo trigger only).
+01:43:28 observation: 11 of 25 generator-truth held-out triggers produced a vendor response (see the colour/style columns).
+01:43:28 observation: Shift `sensor_degradation_s0.5`: expected verdict in 1/5 batches (verdicts {'environmental_drift': 1, 'unexplained_shift': 4}).
+01:43:28 observation: Shift `patch_r0.1`: expected verdict in 1/5 batches (verdicts {'no_material_shift': 4, 'manipulation_indicators': 1}).
+01:43:28 observation: Shift `patch_r0.2`: expected verdict in 3/5 batches (verdicts {'no_material_shift': 2, 'manipulation_indicators': 3}).
+01:43:28 observation: Shift `patch_r0.4`: expected verdict in 4/5 batches (verdicts {'manipulation_indicators': 4, 'no_material_shift': 1}).
+01:43:28 done in 1115.2s

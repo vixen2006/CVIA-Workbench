@@ -1,0 +1,12 @@
+{
+  "schema": "cvia.trusted-models/v1",
+  "note": "SHA-256 digests of PyTorch/TorchScript files that the trusted local adapter may deserialise (local mode with CVIA_ALLOW_TORCH=1 only; never in public mode).",
+  "models": [
+    {
+      "sha256": "dfa2972275ae56954d2f61085859abc019e1001df2bd54b2c48bb1af7d3aad7d",
+      "file": "approved_detector_v1.torchscript.pt",
+      "format": "torchscript",
+      "note": "TorchScript twin of approved_detector_v1 exported by scripts/train_models.py"
+    }
+  ]
+}

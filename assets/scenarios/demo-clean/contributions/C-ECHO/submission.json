@@ -1,0 +1,9 @@
+{
+  "contributor": "C-ECHO",
+  "format": "coco",
+  "n_images": 64,
+  "batches": [
+    "C-ECHO-B1",
+    "C-ECHO-B2"
+  ]
+}

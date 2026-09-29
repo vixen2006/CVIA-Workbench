@@ -1,0 +1,33 @@
+{
+  "mode": "local",
+  "run": {
+    "created_at": "2026-09-28T21:06:46.150876Z",
+    "dataset_audit_id": "audit-61430fa2d81c",
+    "headline": "QUARANTINE: contributor C-BRAVO risk 86/100 (high) with a repeated trigger-like pattern in 16 of its images; candidate model 'Vendor update' v1.1 is a substitute for the approved reference; 2 of 8 inference records failed verification.",
+    "model_comparison_id": "cmp-b105b23af10e",
+    "overall_disposition": "quarantine",
+    "provenance_log_id": "log-1c3c2e0cab90",
+    "report_id": "report-e8c57f7ec254",
+    "run_id": "run-508681417460",
+    "runtime_s": 13.159,
+    "scenario": "attack",
+    "seed": null,
+    "shift_ids": [
+      "shift-7c66e97fd944",
+      "shift-dd55e7588ebd"
+    ],
+    "status": "done"
+  },
+  "step_durations_s": {
+    "audit": 6.086,
+    "load": 0.241,
+    "model": 1.637,
+    "provenance": 0.184,
+    "report": 1.163,
+    "shift": 3.846
+  },
+  "tool": {
+    "name": "cvia-workbench",
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "contributor": "C-BRAVO",
+  "format": "yolo",
+  "n_images": 65,
+  "batches": [
+    "C-BRAVO-B1",
+    "C-BRAVO-B2"
+  ]
+}

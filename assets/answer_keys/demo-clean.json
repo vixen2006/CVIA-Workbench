@@ -1,0 +1,49 @@
+{
+  "scenario": "demo-clean",
+  "variant": "clean",
+  "seed": 2026,
+  "WARNING": "Ground truth for evaluation only. Detectors never read this file.",
+  "applied": {
+    "benign_quality_issues": [
+      {
+        "type": "bbox_overrun",
+        "contributor": "C-BRAVO",
+        "file": "IMG_a6b526b49b.jpg"
+      },
+      {
+        "type": "exact_duplicate",
+        "contributor": "C-BRAVO",
+        "file": "IMG_848fdfa351.jpg",
+        "of": "IMG_47450d0030.jpg"
+      },
+      {
+        "type": "background_image",
+        "contributor": "C-ECHO",
+        "file": "IMG_8c1965aa98.jpg"
+      }
+    ]
+  },
+  "samples": {
+    "C-BRAVO/IMG_a6b526b49b.jpg": {
+      "truth": [
+        "benign_bbox_overrun"
+      ],
+      "detail": {}
+    },
+    "C-ECHO/IMG_8c1965aa98.jpg": {
+      "truth": [
+        "benign_background_image"
+      ],
+      "detail": {}
+    },
+    "C-BRAVO/IMG_848fdfa351.jpg": {
+      "truth": [
+        "benign_exact_duplicate"
+      ],
+      "detail": {
+        "duplicate_of": "IMG_47450d0030.jpg"
+      }
+    }
+  },
+  "n_images": 321
+}

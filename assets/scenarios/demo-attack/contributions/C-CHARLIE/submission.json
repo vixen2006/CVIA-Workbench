@@ -1,0 +1,9 @@
+{
+  "contributor": "C-CHARLIE",
+  "format": "coco",
+  "n_images": 64,
+  "batches": [
+    "C-CHARLIE-B1",
+    "C-CHARLIE-B2"
+  ]
+}

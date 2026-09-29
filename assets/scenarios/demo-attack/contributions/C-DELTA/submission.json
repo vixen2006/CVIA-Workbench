@@ -1,0 +1,9 @@
+{
+  "contributor": "C-DELTA",
+  "format": "yolo",
+  "n_images": 64,
+  "batches": [
+    "C-DELTA-B1",
+    "C-DELTA-B2"
+  ]
+}

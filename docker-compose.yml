@@ -1,0 +1,62 @@
+# CVIA Workbench: docker compose
+#
+#   docker compose up --build -d                       # cvia-local  -> http://localhost:8000
+#   docker compose --profile public up --build -d      # + cvia-public (Render-free emulation) -> http://localhost:8001
+#   docker compose down                                # keeps the cvia-data volume (signing key + results)
+#   docker compose down -v                             # also deletes the volume, which destroys the signing key
+#
+# Both services run the same image. CVIA_MODE selects the limits (cvia/config.py: LOCAL_LIMITS / PUBLIC_LIMITS).
+
+name: cvia-workbench
+
+services:
+  cvia-local:
+    build: .
+    image: cvia-workbench:latest
+    environment:
+      CVIA_MODE: local
+      CVIA_DATA_DIR: /data          # signing key (keys/signing_key.pem) and results persist in the volume
+      PORT: "8000"
+      # CVIA_SIGNING_KEY: ...        # optional: inject a fixed key instead of the one generated in /data/keys
+    ports:
+      - "8000:8000"                 # use "127.0.0.1:8000:8000" to expose on this host's loopback only
+    volumes:
+      - cvia-data:/data             # the image pre-creates /data owned by uid 10001, so the new volume is writable
+    restart: unless-stopped
+
+  cvia-public:
+    profiles: ["public"]
+    build: .
+    image: cvia-workbench:latest
+    environment:
+      CVIA_MODE: public             # ephemeral key per process, tight input limits, 1 job at a time, no torch
+      PORT: "8000"
+    ports:
+      - "8001:8000"
+    # Emulates the Render free instance: 512 MB RAM, no swap, ~0.1 CPU.
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.1
+    restart: unless-stopped
+
+volumes:
+  cvia-data:
+
+# ---------------------------------------------------------------------------------------------------------------
+# Fully offline runs (optional). The application makes no outbound connections, but you can make that a
+# property of the network as well by attaching the service ONLY to an internal network:
+#
+# services:
+#   cvia-local:
+#     networks: [airgap]
+#
+# networks:
+#   airgap:
+#     internal: true      # no route to or from the outside world
+#
+# Caveat: Docker does not reliably publish host ports for a container attached only to an internal network.
+# Reach the UI from another container on `airgap`, e.g. `docker run --rm --network cvia-workbench_airgap
+# curlimages/curl http://cvia-local:8000/api/health`. Or run the workbench on the air-gapped host itself with
+# the normal port mapping. `network_mode: none` gives even stricter isolation, but then nothing can reach the
+# service either.
+# ---------------------------------------------------------------------------------------------------------------

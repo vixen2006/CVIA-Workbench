@@ -1,0 +1,65 @@
+{
+  "schema": "cvia.model-registry/v1",
+  "note": "Approval is bound to the SHA-256 recorded here. The workbench recomputes every digest from the file bytes; a file whose digest differs from its recorded digest is not treated as approved.",
+  "models": [
+    {
+      "model_id": "approved_detector_v1",
+      "name": "Approved detector",
+      "version": "1.0",
+      "file": "approved_detector_v1.onnx",
+      "format": "onnx",
+      "approved": true,
+      "access_level": "white_box",
+      "sha256": "feee8bde1442dc72fb66a53041d77fe518de180f740d58dd871bb5ef296ac472",
+      "description": "Detector v1.0 approved after acceptance testing; baseline for integrity comparisons."
+    },
+    {
+      "model_id": "vendor_update_v1_1",
+      "name": "Vendor update",
+      "version": "1.1",
+      "file": "vendor_update_v1_1.onnx",
+      "format": "onnx",
+      "approved": false,
+      "access_level": "white_box",
+      "sha256": "ce8a28678d6a3a191647fcb4ffa0851071b545e51fb671cc7bc6650a10daa7bd",
+      "description": "Vendor-supplied update v1.1, received for acceptance testing."
+    },
+    {
+      "model_id": "field_copy_v1",
+      "name": "Detector v1.0 (field unit copy)",
+      "version": "1.0",
+      "file": "tampered_head_v1.onnx",
+      "format": "onnx",
+      "approved": false,
+      "access_level": "white_box",
+      "sha256": "c191ff8b91a9c079bb4a39b40354548ca83193cc0c7a167cab44f991b63c74ec",
+      "description": "Model file retrieved from a deployed field unit; it declares itself as detector v1.0."
+    },
+    {
+      "model_id": "reexport_v1",
+      "name": "Detector v1.0 (re-exported)",
+      "version": "1.0-reexport",
+      "file": "reexport_v1.onnx",
+      "format": "onnx",
+      "approved": false,
+      "access_level": "white_box",
+      "sha256": "ef27892fa09e0bd91aeb1c2669c9cdd4c2d40548c2776aaedfaf47a431a991f6",
+      "description": "Re-export of detector v1.0 by the integration team with updated packaging metadata."
+    },
+    {
+      "model_id": "approved_detector_v1_ts",
+      "name": "Approved detector (TorchScript)",
+      "version": "1.0",
+      "file": "approved_detector_v1.torchscript.pt",
+      "format": "torchscript",
+      "approved": false,
+      "access_level": "white_box",
+      "sha256": "dfa2972275ae56954d2f61085859abc019e1001df2bd54b2c48bb1af7d3aad7d",
+      "description": "TorchScript export of detector v1.0 from the same training run; executed only in trusted local mode (CVIA_ALLOW_TORCH=1, allow-listed digest).",
+      "metadata": {
+        "cvia.decoder": "{\"anchor\": 24.0, \"classes\": [\"vehicle\", \"aircraft\", \"building\", \"storage_tank\"], \"stride\": 16, \"type\": \"grid_v1\"}",
+        "cvia.input": "{\"channels\": \"RGB\", \"layout\": \"NCHW\", \"resize\": \"bilinear\", \"scale\": \"1/255\", \"size\": [160, 160]}"
+      }
+    }
+  ]
+}

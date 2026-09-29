@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvia-workbench"
+version = "1.0.0"
+description = "Computer Vision Integrity Assurance Workbench — evidence-based assurance for CV datasets, models and inference outputs (SIH26228)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "numpy>=1.26,<3",
+  "pillow>=10.3,<12",
+  "onnx>=1.16,<1.23",
+  "onnxruntime>=1.18,<1.30",
+  "cryptography>=42,<51",
+  "fastapi>=0.110,<0.141",
+  "uvicorn>=0.29,<0.52",
+  "pydantic>=2.6,<3",
+  "python-multipart>=0.0.9,<0.1",
+  "jinja2>=3.1,<4",
+  "psutil>=5.9,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "httpx>=0.27,<0.29", "jsonschema>=4.21,<5", "ruff>=0.4"]
+torch = ["torch>=2.2,<2.9"]
+
+[project.scripts]
+cvia = "cvia.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cvia*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: longer end-to-end tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"

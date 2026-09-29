@@ -1,0 +1,58 @@
+# CVIA Workbench: exact runtime pins (the complete dependency closure), used by the Docker image,
+# scripts/smoke_venv.py and air-gapped wheelhouse installs.
+#
+#   pip install -r requirements.lock
+#
+# Provenance of these pins (2026-09-28):
+#   * Versions are the ones installed in the development environment (CPython 3.12.10, Windows 11). The closure
+#     was computed by walking Requires-Dist from the 11 runtime roots in requirements.txt. Extras were dropped,
+#     and environment markers were evaluated for Linux x86_64 / CPython 3.12.
+#   * Every pin was checked with
+#       pip download --only-binary=:all: --platform manylinux2014_x86_64 --platform manylinux_2_17_x86_64
+#                    --platform manylinux_2_28_x86_64 --python-version 3.12 --implementation cp --no-deps <pin>
+#     All 28 are published as Linux x86_64 wheels (binary or py3-none-any), so no pin had to change.
+#     The Linux wheel set totals 80,559,988 bytes (80.6 MB) to download and 228.9 MB unpacked.
+#   * An offline `pip install --dry-run --no-index` against that Linux wheel set resolves to exactly these
+#     28 pins. The only extra was colorama, which appears because pip evaluates markers on the host (see below).
+#   * Requires CPython >= 3.11 (numpy 2.4 and onnxruntime 1.29 need 3.11+) and glibc >= 2.28 on Linux
+#     (the onnxruntime wheel is manylinux_2_28). python:3.12-slim (Debian) satisfies both.
+#     For Python 3.10, install the ranges in requirements.txt instead.
+#
+# Not pinned on purpose (Windows only, never installed on Linux): click requires
+#   colorama ; platform_system == "Windows"      (0.4.6 in the dev environment)
+# On Windows pip adds it automatically. A wheelhouse built on Windows includes it too. A wheelhouse built on
+# Linux for a Windows target must add it by hand (see docs/DEPLOYMENT.md).
+#
+# Never add torch here. The public image must not contain it (requirements-torch.txt is local-only).
+
+# ---- direct runtime dependencies (requirements.txt / pyproject.toml) ----
+cryptography==50.0.1
+fastapi==0.140.7
+jinja2==3.1.6
+numpy==2.4.6
+onnx==1.22.0
+onnxruntime==1.29.0
+pillow==11.3.0
+psutil==7.2.2
+pydantic==2.13.4
+python-multipart==0.0.32
+uvicorn==0.51.0
+
+# ---- transitive dependencies ----
+annotated-doc==0.0.4          # via fastapi
+annotated-types==0.8.0        # via pydantic
+anyio==4.14.2                 # via starlette
+cffi==2.1.0                   # via cryptography
+click==8.4.2                  # via uvicorn
+flatbuffers==25.12.19         # via onnxruntime
+h11==0.16.0                   # via uvicorn
+idna==3.18                    # via anyio
+markupsafe==3.0.3             # via jinja2
+ml-dtypes==0.5.4              # via onnx
+packaging==25.0               # via onnxruntime
+protobuf==7.35.1              # via onnx, onnxruntime
+pycparser==3.0                # via cffi
+pydantic-core==2.46.4         # via pydantic (exact pin required by pydantic 2.13.4)
+starlette==0.52.1             # via fastapi
+typing-extensions==4.15.0     # via onnx, pydantic, pydantic-core, fastapi, starlette, anyio, typing-inspection
+typing-inspection==0.4.2      # via pydantic, fastapi

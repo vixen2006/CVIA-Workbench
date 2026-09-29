@@ -1,0 +1,66 @@
+# Build context for the CVIA Workbench image. The Dockerfile copies only requirements.lock, cvia/, web/,
+# assets/, pyproject.toml and README.md. Everything below is kept out of the context: for size (runs/ holds
+# ~800 MB of training scratch), and so that no key, runtime state or dev material can leak into a layer.
+
+# VCS / editors / OS
+.git
+.gitignore
+.gitattributes
+.github
+.vscode
+.idea
+.claude
+**/.DS_Store
+**/Thumbs.db
+
+# Runtime state, scratch, evaluation output
+var/
+runs/
+eval/
+out/
+checkpoints/
+wheelhouse/
+**/*.ckpt
+**/*.log
+
+# Tests, dev docs, samples, build/maintenance scripts (not needed at runtime)
+tests/
+docs/dev/
+samples/
+scripts/
+schemas/
+
+# Python caches / build output / virtual environments
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov/
+build/
+dist/
+**/*.egg-info
+.eggs/
+.venv/
+venv/
+venv*/
+env/
+.tox/
+
+# Secrets: never in the build context (bundled public verification keys under assets/ are allowed)
+.env
+.env.*
+secrets/
+**/*.key
+**/*.pem
+!assets/**/*.pem
+
+# Deployment files that the image itself does not need
+docker-compose.yml
+render.yaml
+requirements-dev.txt
+requirements-torch.txt

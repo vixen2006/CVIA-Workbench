@@ -1,0 +1,32 @@
+{
+  "mode": "local",
+  "run": {
+    "created_at": "2026-09-28T21:17:29.829090Z",
+    "dataset_audit_id": "audit-af1daa1a0684",
+    "headline": "ACCEPT: all 5 contributors low risk; candidate model 'Approved detector' v1.0 is byte-identical to the approved reference; all 6 signed inference records verified.",
+    "model_comparison_id": "cmp-5b2073933395",
+    "overall_disposition": "accept",
+    "provenance_log_id": "log-dd9ce52743e1",
+    "report_id": "report-02f3bf43d58e",
+    "run_id": "run-dc68b19bf9d6",
+    "runtime_s": 8.274,
+    "scenario": "clean",
+    "seed": null,
+    "shift_ids": [
+      "shift-457f87ecd8d7"
+    ],
+    "status": "done"
+  },
+  "step_durations_s": {
+    "audit": 3.532,
+    "load": 0.259,
+    "model": 0.523,
+    "provenance": 0.122,
+    "report": 0.516,
+    "shift": 3.322
+  },
+  "tool": {
+    "name": "cvia-workbench",
+    "version": "1.0.0"
+  }
+}

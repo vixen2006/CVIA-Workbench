@@ -1,0 +1,15 @@
+# Source files: normalise to LF in the repository and on checkout (Linux containers, Render).
+* text=auto eol=lf
+
+# Bundled assets are hashed byte-for-byte (assets/MANIFEST.json, verified at start-up):
+# never let git rewrite their line endings.
+assets/** -text
+samples/** -text
+
+# Binary artifacts
+*.onnx binary
+*.pt binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary

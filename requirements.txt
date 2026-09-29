@@ -1,0 +1,13 @@
+# Runtime dependencies (public service + offline workbench).
+# Bounded to tested major/minor ranges; exact pins used for the Docker image live in requirements.lock.
+numpy>=1.26,<3
+pillow>=10.3,<12
+onnx>=1.16,<1.23
+onnxruntime>=1.18,<1.30
+cryptography>=42,<51
+fastapi>=0.110,<0.141
+uvicorn>=0.29,<0.52
+pydantic>=2.6,<3
+python-multipart>=0.0.9,<0.1
+jinja2>=3.1,<4
+psutil>=5.9,<8

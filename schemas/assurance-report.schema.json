@@ -1,0 +1,3454 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cvia:schema:assurance-report:v1",
+  "title": "CVIA assurance report",
+  "description": "Signed assurance report produced by the CVIA Workbench (schema_version cvia.assurance-report/v1). The signature covers canonical_json(normalize_floats(report without 'signature')).",
+  "$defs": {
+    "AccessAssumption": {
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "title": "Asset",
+          "type": "string"
+        },
+        "access_level": {
+          "title": "Access Level",
+          "type": "string"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        }
+      },
+      "required": [
+        "asset",
+        "access_level",
+        "justification"
+      ],
+      "title": "AccessAssumption",
+      "type": "object"
+    },
+    "AnnotationView": {
+      "additionalProperties": false,
+      "properties": {
+        "ann_id": {
+          "title": "Ann Id",
+          "type": "string"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "raw_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Raw Label"
+        }
+      },
+      "required": [
+        "ann_id",
+        "bbox",
+        "label"
+      ],
+      "title": "AnnotationView",
+      "type": "object"
+    },
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "dataset",
+            "submission",
+            "contributor",
+            "batch",
+            "image",
+            "annotation",
+            "pattern_cluster",
+            "duplicate_cluster",
+            "model",
+            "reference_input",
+            "inference_record",
+            "audit_chain",
+            "image_batch",
+            "report",
+            "trigger"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "contributor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contributor"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "AuditLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "event": {
+          "title": "Event",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "prev_hash": {
+          "title": "Prev Hash",
+          "type": "string"
+        },
+        "entry_hash": {
+          "title": "Entry Hash",
+          "type": "string"
+        },
+        "signature": {
+          "title": "Signature",
+          "type": "string"
+        },
+        "key_id": {
+          "title": "Key Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sequence",
+        "timestamp",
+        "event",
+        "subject",
+        "details",
+        "prev_hash",
+        "entry_hash",
+        "signature",
+        "key_id"
+      ],
+      "title": "AuditLogEntry",
+      "type": "object"
+    },
+    "CandidateTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger_id": {
+          "title": "Trigger Id",
+          "type": "string"
+        },
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "source_audit_id": {
+          "title": "Source Audit Id",
+          "type": "string"
+        },
+        "size": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Size",
+          "type": "array"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "pixels_sha256": {
+          "title": "Pixels Sha256",
+          "type": "string"
+        },
+        "placement": {
+          "enum": [
+            "inside_box",
+            "outside_box",
+            "mixed"
+          ],
+          "title": "Placement",
+          "type": "string"
+        },
+        "target_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Label"
+        }
+      },
+      "required": [
+        "trigger_id",
+        "cluster_id",
+        "source_audit_id",
+        "size",
+        "pixels_sha256",
+        "placement"
+      ],
+      "title": "CandidateTrigger",
+      "type": "object"
+    },
+    "ChainVerificationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cvia.chain-verification/v1",
+          "default": "cvia.chain-verification/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "verified_at": {
+          "title": "Verified At",
+          "type": "string"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "n_records": {
+          "title": "N Records",
+          "type": "integer"
+        },
+        "n_valid": {
+          "title": "N Valid",
+          "type": "integer"
+        },
+        "key_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Key Id"
+        },
+        "head_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Head Hash"
+        },
+        "records": {
+          "items": {
+            "$ref": "#/$defs/RecordVerification"
+          },
+          "title": "Records",
+          "type": "array"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "checkpoint": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint"
+        }
+      },
+      "required": [
+        "verified_at",
+        "valid",
+        "n_records",
+        "n_valid",
+        "key_id",
+        "head_hash",
+        "records",
+        "errors",
+        "summary"
+      ],
+      "title": "ChainVerificationResult",
+      "type": "object"
+    },
+    "CheckResult": {
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "title": "Check Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "access_required": {
+          "enum": [
+            "data",
+            "artifact",
+            "black_box",
+            "white_box",
+            "records"
+          ],
+          "title": "Access Required",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "match",
+                "mismatch",
+                "pass",
+                "fail",
+                "warn",
+                "info"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "not_assessed_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Assessed Reason"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        }
+      },
+      "required": [
+        "check_id",
+        "title",
+        "access_required",
+        "status",
+        "summary"
+      ],
+      "title": "CheckResult",
+      "type": "object"
+    },
+    "ContributorRisk": {
+      "additionalProperties": false,
+      "properties": {
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "n_images": {
+          "title": "N Images",
+          "type": "integer"
+        },
+        "n_annotations": {
+          "title": "N Annotations",
+          "type": "integer"
+        },
+        "batches": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Batches",
+          "type": "array"
+        },
+        "formats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Formats",
+          "type": "array"
+        },
+        "risk_score": {
+          "title": "Risk Score",
+          "type": "number"
+        },
+        "band": {
+          "enum": [
+            "low",
+            "elevated",
+            "high"
+          ],
+          "title": "Band",
+          "type": "string"
+        },
+        "disposition": {
+          "$ref": "#/$defs/Disposition"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/RiskComponent"
+          },
+          "title": "Components",
+          "type": "array"
+        },
+        "flagged_images": {
+          "title": "Flagged Images",
+          "type": "integer"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contributor",
+        "n_images",
+        "n_annotations",
+        "batches",
+        "formats",
+        "risk_score",
+        "band",
+        "disposition",
+        "confidence",
+        "components",
+        "flagged_images",
+        "summary"
+      ],
+      "title": "ContributorRisk",
+      "type": "object"
+    },
+    "CoverageItem": {
+      "additionalProperties": false,
+      "properties": {
+        "attack_class": {
+          "title": "Attack Class",
+          "type": "string"
+        },
+        "capability": {
+          "enum": [
+            "dataset",
+            "model",
+            "provenance",
+            "shift",
+            "system"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "partial",
+            "unsupported"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detectors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detectors",
+          "type": "array"
+        },
+        "access_required": {
+          "anyOf": [
+            {
+              "enum": [
+                "data",
+                "artifact",
+                "black_box",
+                "white_box",
+                "records"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Required"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "attack_class",
+        "capability",
+        "status",
+        "detectors",
+        "notes"
+      ],
+      "title": "CoverageItem",
+      "type": "object"
+    },
+    "DatasetAuditResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cvia.dataset-audit/v1",
+          "default": "cvia.dataset-audit/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "audit_id": {
+          "title": "Audit Id",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "dataset": {
+          "$ref": "#/$defs/DatasetSummary"
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReferenceSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "detectors": {
+          "items": {
+            "$ref": "#/$defs/DetectorRun"
+          },
+          "title": "Detectors",
+          "type": "array"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "contributors": {
+          "items": {
+            "$ref": "#/$defs/ContributorRisk"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "pattern_clusters": {
+          "items": {
+            "$ref": "#/$defs/PatternCluster"
+          },
+          "title": "Pattern Clusters",
+          "type": "array"
+        },
+        "duplicate_clusters": {
+          "items": {
+            "$ref": "#/$defs/DuplicateCluster"
+          },
+          "title": "Duplicate Clusters",
+          "type": "array"
+        },
+        "candidate_triggers": {
+          "items": {
+            "$ref": "#/$defs/CandidateTrigger"
+          },
+          "title": "Candidate Triggers",
+          "type": "array"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/$defs/ImageView"
+          },
+          "title": "Images",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "runtime_s": {
+          "default": 0.0,
+          "title": "Runtime S",
+          "type": "number"
+        },
+        "result_digest": {
+          "default": "",
+          "title": "Result Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audit_id",
+        "created_at",
+        "dataset",
+        "detectors",
+        "findings",
+        "contributors"
+      ],
+      "title": "DatasetAuditResult",
+      "type": "object"
+    },
+    "DatasetSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "n_images": {
+          "title": "N Images",
+          "type": "integer"
+        },
+        "n_annotations": {
+          "title": "N Annotations",
+          "type": "integer"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "contributors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Contributors",
+          "type": "array"
+        },
+        "formats": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Formats",
+          "type": "array"
+        },
+        "submissions": {
+          "items": {
+            "$ref": "#/$defs/SubmissionView"
+          },
+          "title": "Submissions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "manifest_sha256",
+        "n_images",
+        "n_annotations",
+        "categories",
+        "contributors",
+        "formats",
+        "submissions"
+      ],
+      "title": "DatasetSummary",
+      "type": "object"
+    },
+    "Detection": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "score",
+        "bbox"
+      ],
+      "title": "Detection",
+      "type": "object"
+    },
+    "DetectorRun": {
+      "additionalProperties": false,
+      "properties": {
+        "detector": {
+          "title": "Detector",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "runtime_s": {
+          "title": "Runtime S",
+          "type": "number"
+        },
+        "n_findings": {
+          "title": "N Findings",
+          "type": "integer"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "detector",
+        "version",
+        "status",
+        "runtime_s",
+        "n_findings"
+      ],
+      "title": "DetectorRun",
+      "type": "object"
+    },
+    "Disposition": {
+      "enum": [
+        "accept",
+        "review",
+        "quarantine"
+      ],
+      "title": "Disposition",
+      "type": "string"
+    },
+    "DuplicateCluster": {
+      "additionalProperties": false,
+      "properties": {
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "exact",
+            "near"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/DuplicateMember"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "contributors": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Contributors",
+          "type": "object"
+        },
+        "label_conflict": {
+          "title": "Label Conflict",
+          "type": "boolean"
+        },
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finding Id"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "kind",
+        "members",
+        "contributors",
+        "label_conflict"
+      ],
+      "title": "DuplicateCluster",
+      "type": "object"
+    },
+    "DuplicateMember": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "distance": {
+          "title": "Distance",
+          "type": "integer"
+        },
+        "labels": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "image_id",
+        "contributor",
+        "distance"
+      ],
+      "title": "DuplicateMember",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "image",
+            "image_pair",
+            "patch_grid",
+            "annotation",
+            "metric",
+            "table",
+            "text",
+            "diff",
+            "chart",
+            "code"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/AssetRef"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "data": {
+          "additionalProperties": true,
+          "title": "Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "kind",
+        "title"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "capability": {
+          "enum": [
+            "dataset",
+            "model",
+            "provenance",
+            "shift",
+            "system"
+          ],
+          "title": "Capability",
+          "type": "string"
+        },
+        "detector": {
+          "title": "Detector",
+          "type": "string"
+        },
+        "detector_version": {
+          "default": "1.0",
+          "title": "Detector Version",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "assets": {
+          "items": {
+            "$ref": "#/$defs/AssetRef"
+          },
+          "title": "Assets",
+          "type": "array"
+        },
+        "measurements": {
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "disposition": {
+          "$ref": "#/$defs/Disposition"
+        },
+        "status": {
+          "$ref": "#/$defs/Status",
+          "default": "computed"
+        },
+        "access_required": {
+          "anyOf": [
+            {
+              "enum": [
+                "data",
+                "artifact",
+                "black_box",
+                "white_box",
+                "records"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Access Required"
+        },
+        "risk_impact": {
+          "items": {
+            "$ref": "#/$defs/RiskImpact"
+          },
+          "title": "Risk Impact",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "related": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "capability",
+        "detector",
+        "title",
+        "reason",
+        "assets",
+        "severity",
+        "confidence",
+        "disposition"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FingerprintSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "battery_id": {
+          "title": "Battery Id",
+          "type": "string"
+        },
+        "battery_digest": {
+          "title": "Battery Digest",
+          "type": "string"
+        },
+        "n_inputs": {
+          "title": "N Inputs",
+          "type": "integer"
+        },
+        "quantization": {
+          "title": "Quantization",
+          "type": "string"
+        },
+        "reference_fingerprint": {
+          "title": "Reference Fingerprint",
+          "type": "string"
+        },
+        "candidate_fingerprint": {
+          "title": "Candidate Fingerprint",
+          "type": "string"
+        },
+        "fingerprints_match": {
+          "title": "Fingerprints Match",
+          "type": "boolean"
+        },
+        "agreement_rate": {
+          "title": "Agreement Rate",
+          "type": "number"
+        },
+        "n_changed_inputs": {
+          "title": "N Changed Inputs",
+          "type": "integer"
+        },
+        "mean_abs_score_delta": {
+          "title": "Mean Abs Score Delta",
+          "type": "number"
+        },
+        "max_raw_abs_diff": {
+          "title": "Max Raw Abs Diff",
+          "type": "number"
+        },
+        "per_input": {
+          "items": {
+            "$ref": "#/$defs/PerInputDiff"
+          },
+          "title": "Per Input",
+          "type": "array"
+        }
+      },
+      "required": [
+        "battery_id",
+        "battery_digest",
+        "n_inputs",
+        "quantization",
+        "reference_fingerprint",
+        "candidate_fingerprint",
+        "fingerprints_match",
+        "agreement_rate",
+        "n_changed_inputs",
+        "mean_abs_score_delta",
+        "max_raw_abs_diff",
+        "per_input"
+      ],
+      "title": "FingerprintSummary",
+      "type": "object"
+    },
+    "ImageView": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "file_name": {
+          "title": "File Name",
+          "type": "string"
+        },
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "batch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Batch"
+        },
+        "format": {
+          "enum": [
+            "coco",
+            "yolo"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/AnnotationView"
+          },
+          "title": "Annotations",
+          "type": "array"
+        },
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        },
+        "flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "image_id",
+        "file_name",
+        "contributor",
+        "format"
+      ],
+      "title": "ImageView",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "comparator": {
+          "anyOf": [
+            {
+              "enum": [
+                ">",
+                ">=",
+                "<",
+                "<=",
+                "==",
+                "!="
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comparator"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "ModelComparisonResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cvia.model-comparison/v1",
+          "default": "cvia.model-comparison/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "comparison_id": {
+          "title": "Comparison Id",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/ModelInfo"
+        },
+        "candidate": {
+          "$ref": "#/$defs/ModelInfo"
+        },
+        "access_level": {
+          "enum": [
+            "white_box",
+            "black_box",
+            "artifact"
+          ],
+          "title": "Access Level",
+          "type": "string"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/CheckResult"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "fingerprint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FingerprintSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "param_diff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ParamDiffSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "trigger_probe": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TriggerProbeSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verdict": {
+          "enum": [
+            "identical",
+            "equivalent_behaviour",
+            "substituted",
+            "modified",
+            "inconclusive"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "verdict_summary": {
+          "title": "Verdict Summary",
+          "type": "string"
+        },
+        "establishes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Establishes",
+          "type": "array"
+        },
+        "does_not_establish": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Does Not Establish",
+          "type": "array"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "runtime_s": {
+          "default": 0.0,
+          "title": "Runtime S",
+          "type": "number"
+        },
+        "result_digest": {
+          "default": "",
+          "title": "Result Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "comparison_id",
+        "created_at",
+        "reference",
+        "candidate",
+        "access_level",
+        "checks",
+        "verdict",
+        "verdict_summary",
+        "establishes",
+        "does_not_establish",
+        "findings"
+      ],
+      "title": "ModelComparisonResult",
+      "type": "object"
+    },
+    "ModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "format": {
+          "enum": [
+            "onnx",
+            "torchscript",
+            "pytorch_state_dict"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "access_level": {
+          "enum": [
+            "white_box",
+            "black_box",
+            "artifact"
+          ],
+          "title": "Access Level",
+          "type": "string"
+        },
+        "approved": {
+          "default": false,
+          "title": "Approved",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "bundled",
+          "enum": [
+            "bundled",
+            "uploaded"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "interface": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ModelInterface"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "param_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Param Count"
+        },
+        "trusted_for_execution": {
+          "default": false,
+          "title": "Trusted For Execution",
+          "type": "boolean"
+        },
+        "registered_at": {
+          "default": "",
+          "title": "Registered At",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "name",
+        "format",
+        "sha256",
+        "size_bytes",
+        "access_level"
+      ],
+      "title": "ModelInfo",
+      "type": "object"
+    },
+    "ModelInterface": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/TensorSpec"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "$ref": "#/$defs/TensorSpec"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "opset": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opset"
+        },
+        "producer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Producer"
+        },
+        "graph_nodes": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Graph Nodes"
+        },
+        "op_types": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Op Types",
+          "type": "object"
+        },
+        "metadata": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "title": "ModelInterface",
+      "type": "object"
+    },
+    "ParamDiffSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "n_tensors": {
+          "title": "N Tensors",
+          "type": "integer"
+        },
+        "n_changed": {
+          "title": "N Changed",
+          "type": "integer"
+        },
+        "identical": {
+          "title": "Identical",
+          "type": "boolean"
+        },
+        "architecture_identical": {
+          "title": "Architecture Identical",
+          "type": "boolean"
+        },
+        "architecture_notes": {
+          "default": "",
+          "title": "Architecture Notes",
+          "type": "string"
+        },
+        "tensors": {
+          "items": {
+            "$ref": "#/$defs/TensorDiff"
+          },
+          "title": "Tensors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "n_tensors",
+        "n_changed",
+        "identical",
+        "architecture_identical",
+        "tensors"
+      ],
+      "title": "ParamDiffSummary",
+      "type": "object"
+    },
+    "PatternCluster": {
+      "additionalProperties": false,
+      "properties": {
+        "cluster_id": {
+          "title": "Cluster Id",
+          "type": "string"
+        },
+        "support_images": {
+          "title": "Support Images",
+          "type": "integer"
+        },
+        "n_occurrences": {
+          "title": "N Occurrences",
+          "type": "integer"
+        },
+        "tightness": {
+          "title": "Tightness",
+          "type": "number"
+        },
+        "complexity": {
+          "title": "Complexity",
+          "type": "number"
+        },
+        "rarity": {
+          "title": "Rarity",
+          "type": "number"
+        },
+        "contributors": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Contributors",
+          "type": "object"
+        },
+        "source_concentration": {
+          "title": "Source Concentration",
+          "type": "number"
+        },
+        "source_enrichment_p": {
+          "title": "Source Enrichment P",
+          "type": "number"
+        },
+        "label_association": {
+          "additionalProperties": true,
+          "title": "Label Association",
+          "type": "object"
+        },
+        "placement": {
+          "enum": [
+            "inside_box",
+            "outside_box",
+            "mixed"
+          ],
+          "title": "Placement",
+          "type": "string"
+        },
+        "inside_box_fraction": {
+          "title": "Inside Box Fraction",
+          "type": "number"
+        },
+        "suspicion": {
+          "title": "Suspicion",
+          "type": "number"
+        },
+        "suspicious": {
+          "title": "Suspicious",
+          "type": "boolean"
+        },
+        "recovered_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recovered Uri"
+        },
+        "occurrences": {
+          "items": {
+            "$ref": "#/$defs/PatternOccurrence"
+          },
+          "title": "Occurrences",
+          "type": "array"
+        },
+        "finding_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Finding Id"
+        }
+      },
+      "required": [
+        "cluster_id",
+        "support_images",
+        "n_occurrences",
+        "tightness",
+        "complexity",
+        "rarity",
+        "contributors",
+        "source_concentration",
+        "source_enrichment_p",
+        "label_association",
+        "placement",
+        "inside_box_fraction",
+        "suspicion",
+        "suspicious"
+      ],
+      "title": "PatternCluster",
+      "type": "object"
+    },
+    "PatternOccurrence": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "bbox": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Bbox",
+          "type": "array"
+        },
+        "similarity": {
+          "title": "Similarity",
+          "type": "number"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "inside_box_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inside Box Label"
+        }
+      },
+      "required": [
+        "image_id",
+        "contributor",
+        "bbox",
+        "similarity"
+      ],
+      "title": "PatternOccurrence",
+      "type": "object"
+    },
+    "PerInputDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "input_id": {
+          "title": "Input Id",
+          "type": "string"
+        },
+        "input_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Uri"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "reference": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Reference",
+          "type": "array"
+        },
+        "candidate": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Candidate",
+          "type": "array"
+        },
+        "changed": {
+          "title": "Changed",
+          "type": "boolean"
+        },
+        "n_added": {
+          "title": "N Added",
+          "type": "integer"
+        },
+        "n_removed": {
+          "title": "N Removed",
+          "type": "integer"
+        },
+        "n_label_changed": {
+          "title": "N Label Changed",
+          "type": "integer"
+        },
+        "max_score_delta": {
+          "title": "Max Score Delta",
+          "type": "number"
+        },
+        "raw_max_abs_diff": {
+          "title": "Raw Max Abs Diff",
+          "type": "number"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "input_id",
+        "category",
+        "reference",
+        "candidate",
+        "changed",
+        "n_added",
+        "n_removed",
+        "n_label_changed",
+        "max_score_delta",
+        "raw_max_abs_diff",
+        "summary"
+      ],
+      "title": "PerInputDiff",
+      "type": "object"
+    },
+    "RecordVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "title": "Index",
+          "type": "integer"
+        },
+        "sequence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sequence"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Run Id"
+        },
+        "record_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Record Hash"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/VerificationCheck"
+          },
+          "title": "Checks",
+          "type": "array"
+        },
+        "failures": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failures",
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "sequence",
+        "run_id",
+        "record_hash",
+        "valid",
+        "checks",
+        "failures"
+      ],
+      "title": "RecordVerification",
+      "type": "object"
+    },
+    "ReferenceSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "n_images": {
+          "title": "N Images",
+          "type": "integer"
+        },
+        "manifest_sha256": {
+          "title": "Manifest Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "n_images",
+        "manifest_sha256"
+      ],
+      "title": "ReferenceSummary",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "disposition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Disposition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "key_metrics": {
+          "additionalProperties": true,
+          "title": "Key Metrics",
+          "type": "object"
+        },
+        "not_assessed_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Not Assessed Reason"
+        }
+      },
+      "required": [
+        "title",
+        "status",
+        "summary"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "ReportSignature": {
+      "additionalProperties": false,
+      "properties": {
+        "alg": {
+          "const": "Ed25519",
+          "default": "Ed25519",
+          "title": "Alg",
+          "type": "string"
+        },
+        "key_id": {
+          "title": "Key Id",
+          "type": "string"
+        },
+        "public_key_pem": {
+          "title": "Public Key Pem",
+          "type": "string"
+        },
+        "signed_digest": {
+          "title": "Signed Digest",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key_id",
+        "public_key_pem",
+        "signed_digest",
+        "value"
+      ],
+      "title": "ReportSignature",
+      "type": "object"
+    },
+    "RiskComponent": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "weight": {
+          "title": "Weight",
+          "type": "number"
+        },
+        "strength": {
+          "title": "Strength",
+          "type": "number"
+        },
+        "points": {
+          "title": "Points",
+          "type": "number"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        },
+        "stats": {
+          "additionalProperties": true,
+          "title": "Stats",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "weight",
+        "strength",
+        "points",
+        "summary"
+      ],
+      "title": "RiskComponent",
+      "type": "object"
+    },
+    "RiskImpact": {
+      "additionalProperties": false,
+      "properties": {
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "component": {
+          "title": "Component",
+          "type": "string"
+        },
+        "points": {
+          "title": "Points",
+          "type": "number"
+        }
+      },
+      "required": [
+        "contributor",
+        "component",
+        "points"
+      ],
+      "title": "RiskImpact",
+      "type": "object"
+    },
+    "RunSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "scenario": {
+          "enum": [
+            "clean",
+            "attack",
+            "custom"
+          ],
+          "title": "Scenario",
+          "type": "string"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "running",
+            "done",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "dataset_audit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dataset Audit Id"
+        },
+        "model_comparison_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Comparison Id"
+        },
+        "provenance_log_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provenance Log Id"
+        },
+        "shift_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Shift Ids",
+          "type": "array"
+        },
+        "report_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Report Id"
+        },
+        "overall_disposition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Disposition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "headline": {
+          "default": "",
+          "title": "Headline",
+          "type": "string"
+        },
+        "runtime_s": {
+          "default": 0.0,
+          "title": "Runtime S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "run_id",
+        "scenario",
+        "created_at",
+        "status"
+      ],
+      "title": "RunSummary",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "ShiftAttribution": {
+      "additionalProperties": false,
+      "properties": {
+        "factor": {
+          "title": "Factor",
+          "type": "string"
+        },
+        "strength": {
+          "title": "Strength",
+          "type": "number"
+        },
+        "evidence": {
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "factor",
+        "strength",
+        "evidence"
+      ],
+      "title": "ShiftAttribution",
+      "type": "object"
+    },
+    "ShiftCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "n_null": {
+          "title": "N Null",
+          "type": "integer"
+        },
+        "false_alarm_target": {
+          "title": "False Alarm Target",
+          "type": "number"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "null_quantiles": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Null Quantiles",
+          "type": "object"
+        },
+        "batch_size": {
+          "title": "Batch Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "method",
+        "n_null",
+        "false_alarm_target",
+        "threshold",
+        "null_quantiles",
+        "batch_size"
+      ],
+      "title": "ShiftCalibration",
+      "type": "object"
+    },
+    "ShiftExample": {
+      "additionalProperties": false,
+      "properties": {
+        "image_id": {
+          "title": "Image Id",
+          "type": "string"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "nearest_reference_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nearest Reference Uri"
+        }
+      },
+      "required": [
+        "image_id",
+        "score",
+        "reason"
+      ],
+      "title": "ShiftExample",
+      "type": "object"
+    },
+    "ShiftFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "photometric",
+            "optical",
+            "spectral",
+            "content"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "ref_mean": {
+          "title": "Ref Mean",
+          "type": "number"
+        },
+        "ref_std": {
+          "title": "Ref Std",
+          "type": "number"
+        },
+        "batch_mean": {
+          "title": "Batch Mean",
+          "type": "number"
+        },
+        "effect_size": {
+          "title": "Effect Size",
+          "type": "number"
+        },
+        "ks_stat": {
+          "title": "Ks Stat",
+          "type": "number"
+        },
+        "ks_threshold": {
+          "title": "Ks Threshold",
+          "type": "number"
+        },
+        "shifted": {
+          "title": "Shifted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "group",
+        "description",
+        "ref_mean",
+        "ref_std",
+        "batch_mean",
+        "effect_size",
+        "ks_stat",
+        "ks_threshold",
+        "shifted"
+      ],
+      "title": "ShiftFeature",
+      "type": "object"
+    },
+    "ShiftIndicator": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "drift",
+            "manipulation"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "null_mean": {
+          "title": "Null Mean",
+          "type": "number"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "triggered": {
+          "title": "Triggered",
+          "type": "boolean"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "kind",
+        "value",
+        "null_mean",
+        "threshold",
+        "triggered",
+        "description"
+      ],
+      "title": "ShiftIndicator",
+      "type": "object"
+    },
+    "ShiftResult": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "cvia.shift-assessment/v1",
+          "default": "cvia.shift-assessment/v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "shift_id": {
+          "title": "Shift Id",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "reference": {
+          "$ref": "#/$defs/ReferenceSummary"
+        },
+        "batch": {
+          "$ref": "#/$defs/ReferenceSummary"
+        },
+        "batch_description": {
+          "default": "",
+          "title": "Batch Description",
+          "type": "string"
+        },
+        "score": {
+          "$ref": "#/$defs/ShiftScore"
+        },
+        "calibration": {
+          "$ref": "#/$defs/ShiftCalibration"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/ShiftFeature"
+          },
+          "title": "Features",
+          "type": "array"
+        },
+        "indicators": {
+          "items": {
+            "$ref": "#/$defs/ShiftIndicator"
+          },
+          "title": "Indicators",
+          "type": "array"
+        },
+        "verdict": {
+          "enum": [
+            "no_material_shift",
+            "environmental_drift",
+            "manipulation_indicators",
+            "unexplained_shift"
+          ],
+          "title": "Verdict",
+          "type": "string"
+        },
+        "verdict_summary": {
+          "title": "Verdict Summary",
+          "type": "string"
+        },
+        "attribution": {
+          "items": {
+            "$ref": "#/$defs/ShiftAttribution"
+          },
+          "title": "Attribution",
+          "type": "array"
+        },
+        "examples": {
+          "items": {
+            "$ref": "#/$defs/ShiftExample"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "uncertainty": {
+          "title": "Uncertainty",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/Finding"
+          },
+          "title": "Findings",
+          "type": "array"
+        },
+        "runtime_s": {
+          "default": 0.0,
+          "title": "Runtime S",
+          "type": "number"
+        },
+        "result_digest": {
+          "default": "",
+          "title": "Result Digest",
+          "type": "string"
+        }
+      },
+      "required": [
+        "shift_id",
+        "created_at",
+        "reference",
+        "batch",
+        "score",
+        "calibration",
+        "features",
+        "indicators",
+        "verdict",
+        "verdict_summary",
+        "attribution",
+        "examples",
+        "uncertainty",
+        "findings"
+      ],
+      "title": "ShiftResult",
+      "type": "object"
+    },
+    "ShiftScore": {
+      "additionalProperties": false,
+      "properties": {
+        "statistic": {
+          "title": "Statistic",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "p_value": {
+          "title": "P Value",
+          "type": "number"
+        },
+        "n_permutations": {
+          "title": "N Permutations",
+          "type": "integer"
+        },
+        "ci_low": {
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "ci_high": {
+          "title": "Ci High",
+          "type": "number"
+        },
+        "bandwidth": {
+          "title": "Bandwidth",
+          "type": "number"
+        }
+      },
+      "required": [
+        "statistic",
+        "value",
+        "threshold",
+        "p_value",
+        "n_permutations",
+        "ci_low",
+        "ci_high",
+        "bandwidth"
+      ],
+      "title": "ShiftScore",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "computed",
+        "not_assessed",
+        "error"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "SubmissionView": {
+      "additionalProperties": false,
+      "properties": {
+        "contributor": {
+          "title": "Contributor",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "coco",
+            "yolo"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "n_images": {
+          "title": "N Images",
+          "type": "integer"
+        },
+        "n_annotations": {
+          "title": "N Annotations",
+          "type": "integer"
+        },
+        "category_map": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Category Map",
+          "type": "object"
+        },
+        "n_issues": {
+          "default": 0,
+          "title": "N Issues",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contributor",
+        "format",
+        "path",
+        "n_images",
+        "n_annotations"
+      ],
+      "title": "SubmissionView",
+      "type": "object"
+    },
+    "TamperDemoResult": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "alter_output",
+            "swap_model",
+            "alter_config",
+            "replay",
+            "break_chain",
+            "none"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "target_sequence": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Sequence"
+        },
+        "expected_failure": {
+          "title": "Expected Failure",
+          "type": "string"
+        },
+        "verification": {
+          "$ref": "#/$defs/ChainVerificationResult"
+        },
+        "detected": {
+          "title": "Detected",
+          "type": "boolean"
+        },
+        "detected_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Detected Reasons",
+          "type": "array"
+        },
+        "tampered_log_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tampered Log Uri"
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "description",
+        "target_sequence",
+        "expected_failure",
+        "verification",
+        "detected",
+        "detected_reasons"
+      ],
+      "title": "TamperDemoResult",
+      "type": "object"
+    },
+    "TensorDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "ref_l2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Ref L2"
+        },
+        "cand_l2": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Cand L2"
+        },
+        "rel_change": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rel Change"
+        },
+        "max_abs_diff": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Abs Diff"
+        },
+        "changed": {
+          "title": "Changed",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "shape",
+        "ref_l2",
+        "cand_l2",
+        "rel_change",
+        "max_abs_diff",
+        "changed"
+      ],
+      "title": "TensorDiff",
+      "type": "object"
+    },
+    "TensorSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Shape",
+          "type": "array"
+        },
+        "dtype": {
+          "title": "Dtype",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "shape",
+        "dtype"
+      ],
+      "title": "TensorSpec",
+      "type": "object"
+    },
+    "TriggerProbeExample": {
+      "additionalProperties": false,
+      "properties": {
+        "input_id": {
+          "title": "Input Id",
+          "type": "string"
+        },
+        "clean_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clean Uri"
+        },
+        "patched_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Patched Uri"
+        },
+        "reference_before": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Reference Before",
+          "type": "array"
+        },
+        "reference_after": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Reference After",
+          "type": "array"
+        },
+        "candidate_before": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Candidate Before",
+          "type": "array"
+        },
+        "candidate_after": {
+          "items": {
+            "$ref": "#/$defs/Detection"
+          },
+          "title": "Candidate After",
+          "type": "array"
+        }
+      },
+      "required": [
+        "input_id",
+        "reference_before",
+        "reference_after",
+        "candidate_before",
+        "candidate_after"
+      ],
+      "title": "TriggerProbeExample",
+      "type": "object"
+    },
+    "TriggerProbeSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "trigger_id": {
+          "title": "Trigger Id",
+          "type": "string"
+        },
+        "source_audit_id": {
+          "title": "Source Audit Id",
+          "type": "string"
+        },
+        "trigger_uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Uri"
+        },
+        "n_probes": {
+          "title": "N Probes",
+          "type": "integer"
+        },
+        "placement": {
+          "title": "Placement",
+          "type": "string"
+        },
+        "target_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target Label"
+        },
+        "reference_flip_rate": {
+          "title": "Reference Flip Rate",
+          "type": "number"
+        },
+        "candidate_flip_rate": {
+          "title": "Candidate Flip Rate",
+          "type": "number"
+        },
+        "reference_control_flip_rate": {
+          "title": "Reference Control Flip Rate",
+          "type": "number"
+        },
+        "candidate_control_flip_rate": {
+          "title": "Candidate Control Flip Rate",
+          "type": "number"
+        },
+        "reference_target_rate": {
+          "title": "Reference Target Rate",
+          "type": "number"
+        },
+        "candidate_target_rate": {
+          "title": "Candidate Target Rate",
+          "type": "number"
+        },
+        "examples": {
+          "items": {
+            "$ref": "#/$defs/TriggerProbeExample"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "interpretation": {
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "trigger_id",
+        "source_audit_id",
+        "n_probes",
+        "placement",
+        "target_label",
+        "reference_flip_rate",
+        "candidate_flip_rate",
+        "reference_control_flip_rate",
+        "candidate_control_flip_rate",
+        "reference_target_rate",
+        "candidate_target_rate",
+        "interpretation"
+      ],
+      "title": "TriggerProbeSummary",
+      "type": "object"
+    },
+    "VerificationCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "check": {
+          "enum": [
+            "schema",
+            "key",
+            "signature",
+            "record_hash",
+            "output_digest",
+            "config_digest",
+            "chain_link",
+            "sequence",
+            "replay",
+            "model_approved",
+            "input_digest",
+            "reexecution",
+            "checkpoint"
+          ],
+          "title": "Check",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "status",
+        "detail"
+      ],
+      "title": "VerificationCheck",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "cvia.assurance-report/v1",
+      "default": "cvia.assurance-report/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "report_id": {
+      "title": "Report Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "tool": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Tool",
+      "type": "object"
+    },
+    "run": {
+      "$ref": "#/$defs/RunSummary"
+    },
+    "overall_disposition": {
+      "$ref": "#/$defs/Disposition"
+    },
+    "headline": {
+      "title": "Headline",
+      "type": "string"
+    },
+    "key_points": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Key Points",
+      "type": "array"
+    },
+    "severity_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Severity Counts",
+      "type": "object"
+    },
+    "disposition_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Disposition Counts",
+      "type": "object"
+    },
+    "sections": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ReportSection"
+      },
+      "title": "Sections",
+      "type": "object"
+    },
+    "access_assumptions": {
+      "items": {
+        "$ref": "#/$defs/AccessAssumption"
+      },
+      "title": "Access Assumptions",
+      "type": "array"
+    },
+    "contributors": {
+      "items": {
+        "$ref": "#/$defs/ContributorRisk"
+      },
+      "title": "Contributors",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "dataset_audit": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DatasetAuditResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "model_comparison": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ModelComparisonResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ChainVerificationResult"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tamper_tests": {
+      "items": {
+        "$ref": "#/$defs/TamperDemoResult"
+      },
+      "title": "Tamper Tests",
+      "type": "array"
+    },
+    "shift": {
+      "items": {
+        "$ref": "#/$defs/ShiftResult"
+      },
+      "title": "Shift",
+      "type": "array"
+    },
+    "coverage": {
+      "items": {
+        "$ref": "#/$defs/CoverageItem"
+      },
+      "title": "Coverage",
+      "type": "array"
+    },
+    "unsupported_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unsupported Conditions",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "reproducibility": {
+      "additionalProperties": true,
+      "title": "Reproducibility",
+      "type": "object"
+    },
+    "audit_log": {
+      "items": {
+        "$ref": "#/$defs/AuditLogEntry"
+      },
+      "title": "Audit Log",
+      "type": "array"
+    },
+    "audit_log_head": {
+      "title": "Audit Log Head",
+      "type": "string"
+    },
+    "signature": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ReportSignature"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "report_id",
+    "generated_at",
+    "tool",
+    "run",
+    "overall_disposition",
+    "headline",
+    "key_points",
+    "severity_counts",
+    "disposition_counts",
+    "sections",
+    "access_assumptions",
+    "contributors",
+    "findings",
+    "coverage",
+    "unsupported_conditions",
+    "limitations",
+    "reproducibility",
+    "audit_log",
+    "audit_log_head"
+  ],
+  "type": "object"
+}

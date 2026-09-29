@@ -1,0 +1,4 @@
+# OPTIONAL — offline/local installations only. Never installed in the public Docker image.
+# Enables (a) the trusted TorchScript/PyTorch model adapter and (b) scripts/train_models.py.
+# CPU wheels: pip install -r requirements-torch.txt --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2,<2.9
