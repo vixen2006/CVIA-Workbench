@@ -2643,3 +2643,80 @@ body[data-rendered="dataset"] .filters .table-count {
     justify-self: start;
   }
 }
+
+/* Keep scenario progress compact while retaining accessible step descriptions. */
+.runstrip .stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  overflow: visible;
+}
+.runstrip .stepper li {
+  position: relative;
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-width: 24px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.runstrip .stepper li::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: calc(50% + 12px);
+  width: calc(100% - 24px);
+  height: 1px;
+  background: var(--hair-strong);
+}
+.runstrip .stepper li.done::after {
+  background: color-mix(in srgb, var(--accept) 58%, var(--hair));
+}
+.runstrip .stepper li:last-child::after {
+  display: none;
+}
+.runstrip .stepper .s-ico {
+  position: relative;
+  z-index: 1;
+  grid-row: auto;
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--hair-strong);
+  border-radius: 50%;
+  background: var(--panel-solid);
+  color: var(--muted);
+}
+.runstrip .stepper li.done .s-ico {
+  background: var(--accept);
+  border-color: var(--accept);
+  color: var(--bg);
+}
+.runstrip .stepper li.running .s-ico {
+  border: 2px solid var(--review);
+  border-top-color: transparent;
+  background: var(--panel-solid);
+  color: var(--fg-review);
+}
+.runstrip .stepper li.error .s-ico {
+  background: var(--quarantine);
+  border-color: var(--quarantine);
+  color: var(--bg);
+}
+.runstrip .stepper .s-label,
+.runstrip .stepper .s-meta {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
